@@ -73,7 +73,7 @@ export function BlogCard({ post, className = "" }: Props) {
         <span
           aria-hidden="true"
           className="absolute bottom-4 right-4 font-heading font-bold text-white/[0.07] select-none"
-          style={{ fontSize: "2.5rem", lineHeight: 1 }}
+          style={{ fontSize: "clamp(1.75rem, 5.2vw, 2.5rem)", lineHeight: 1 }}
         >
           {post.category.charAt(0)}
         </span>

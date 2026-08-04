@@ -35,7 +35,7 @@ export function CTABanner() {
               </p>
               <h2
                 className="text-white mb-4"
-                style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.6rem)", lineHeight: 1.08, letterSpacing: "-0.01em" }}
+                style={{ fontSize: "clamp(1.5rem, 3.5vw, 2.6rem)", lineHeight: 1.08, letterSpacing: "-0.01em" }}
               >
                 Ready to take control of your firm's finances?
               </h2>

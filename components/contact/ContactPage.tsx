@@ -141,7 +141,7 @@ export function ContactPage() {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 1024px)", () => {
         // Hero word stagger + sub fade
         gsap
           .timeline({ delay: 0.15 })
@@ -223,7 +223,7 @@ export function ContactPage() {
         );
       });
 
-      mm.add("(prefers-reduced-motion: reduce)", () => {
+      mm.add("(prefers-reduced-motion: reduce), (max-width: 1023px)", () => {
         gsap.set(
           ".contact-word, .contact-fade, .js-detail-card, .js-calendly-wrap, .js-form-field",
           { opacity: 1, y: 0 }
@@ -293,7 +293,7 @@ export function ContactPage() {
           <h1
             className="text-white max-w-3xl"
             style={{
-              fontSize: "clamp(2.6rem, 5.5vw, 4.25rem)",
+              fontSize: "clamp(1.95rem, 5.5vw, 4.25rem)",
               lineHeight: 1.06,
               letterSpacing: "-0.02em",
             }}
@@ -337,7 +337,7 @@ export function ContactPage() {
                   {d.href ? (
                     <a
                       href={d.href}
-                      className="text-base font-body text-ink/75 hover:text-brand-orange
+                      className="js-tap-link text-base font-body text-ink/75 hover:text-brand-orange
                                  transition-colors duration-150 break-all
                                  focus-visible:outline-none focus-visible:ring-2
                                  focus-visible:ring-brand-orange/40 rounded-sm"
@@ -370,7 +370,7 @@ export function ContactPage() {
             </div>
             <h2
               className="text-ink max-w-lg"
-              style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", lineHeight: 1.1 }}
+              style={{ fontSize: "clamp(1.35rem, 3vw, 2rem)", lineHeight: 1.1 }}
             >
               Schedule a free consultation
             </h2>
@@ -389,7 +389,10 @@ export function ContactPage() {
           >
             <InlineWidget
               url={CALENDLY_URL}
-              styles={{ minWidth: "320px", height: `${calendlyHeight}px` }}
+              // minWidth was a hard 320px, which is wider than the available
+              // content box on a 320px phone once the gutter is applied —
+              // 100% tracks the container instead and can never overflow.
+              styles={{ minWidth: "100%", height: `${calendlyHeight}px` }}
               pageSettings={{
                 backgroundColor: "ffffff",
                 primaryColor:    "CF432B",
@@ -435,7 +438,7 @@ export function ContactPage() {
               </div>
               <h2
                 className="text-ink mb-5"
-                style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", lineHeight: 1.1 }}
+                style={{ fontSize: "clamp(1.35rem, 3vw, 2rem)", lineHeight: 1.1 }}
               >
                 Prefer to write? We're listening.
               </h2>

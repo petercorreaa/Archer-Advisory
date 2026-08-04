@@ -66,7 +66,7 @@ export function AboutPage() {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 1024px)", () => {
         // ── Page header — word stagger + fade, same cadence as Home hero ─
         gsap
           .timeline({ delay: 0.15 })
@@ -174,7 +174,7 @@ export function AboutPage() {
       });
 
       // ── Reduced-motion: snap everything to final state ────────────────
-      mm.add("(prefers-reduced-motion: reduce)", () => {
+      mm.add("(prefers-reduced-motion: reduce), (max-width: 1023px)", () => {
         gsap.set(
           ".about-word, .about-fade, .js-reveal, .js-value-card, .js-team-card",
           { opacity: 1, y: 0, x: 0 }
@@ -238,7 +238,7 @@ export function AboutPage() {
               <h1
                 className="text-white"
                 style={{
-                  fontSize: "clamp(2.8rem, 6vw, 4.75rem)",
+                  fontSize: "clamp(2rem, 6vw, 4.75rem)",
                   lineHeight: 1.06,
                   letterSpacing: "-0.02em",
                 }}
@@ -377,7 +377,7 @@ export function AboutPage() {
                 <p
                   className="js-stat-value font-heading font-bold text-white"
                   style={{
-                    fontSize: "clamp(2.75rem, 5.5vw, 4.25rem)",
+                    fontSize: "clamp(2rem, 5.5vw, 4.25rem)",
                     lineHeight: 1,
                     letterSpacing: "-0.02em",
                   }}
@@ -437,7 +437,7 @@ export function AboutPage() {
                   <span
                     aria-hidden="true"
                     className="absolute bottom-5 right-5 font-heading font-bold text-white/10 select-none"
-                    style={{ fontSize: "5rem", lineHeight: 1 }}
+                    style={{ fontSize: "clamp(2.5rem, 10.4vw, 5rem)", lineHeight: 1 }}
                   >
                     {member.initials}
                   </span>
@@ -462,7 +462,7 @@ export function AboutPage() {
                 </p>
                 <a
                   href={`mailto:${member.email}`}
-                  className="block text-sm text-ink/55 hover:text-brand-orange transition-colors duration-150 mb-3"
+                  className="js-tap-link block text-sm text-ink/55 hover:text-brand-orange transition-colors duration-150 mb-3"
                 >
                   {member.email}
                 </a>

@@ -54,7 +54,7 @@ export function PostPageClient({ post, related, children }: Props) {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 1024px)", () => {
         // Hero entrance
         gsap
           .timeline({ delay: 0.1 })
@@ -112,7 +112,7 @@ export function PostPageClient({ post, related, children }: Props) {
         );
       });
 
-      mm.add("(prefers-reduced-motion: reduce)", () => {
+      mm.add("(prefers-reduced-motion: reduce), (max-width: 1023px)", () => {
         gsap.set(".post-hero-fade, .js-post-body, .js-related-card", {
           opacity: 1,
           y: 0,
@@ -150,7 +150,7 @@ export function PostPageClient({ post, related, children }: Props) {
           {/* Back link */}
           <Link
             href="/blog"
-            className="post-hero-fade inline-flex items-center gap-2 text-base text-white/45
+            className="post-hero-fade js-tap-link inline-flex items-center gap-2 text-base text-white/45
                        hover:text-white/75 transition-colors duration-200 mb-8 group"
           >
             <span aria-hidden="true" className="group-hover:-translate-x-0.5 transition-transform duration-200">←</span>
@@ -166,7 +166,7 @@ export function PostPageClient({ post, related, children }: Props) {
           <h1
             className="post-hero-fade text-white max-w-3xl"
             style={{
-              fontSize: "clamp(1.9rem, 4vw, 3rem)",
+              fontSize: "clamp(1.6rem, 4vw, 3rem)",
               lineHeight: 1.1,
               letterSpacing: "-0.015em",
             }}
@@ -195,7 +195,7 @@ export function PostPageClient({ post, related, children }: Props) {
 
             {/* Sidebar */}
             <aside className="js-post-body hidden lg:block">
-              <div className="sticky top-[120px]">
+              <div className="js-sticky-aside sticky top-[120px]">
                 {/* Article meta card */}
                 <div className="rounded-xl border border-ink/8 bg-brand-sand/50 p-6 mb-6">
                   <p className="font-heading text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/35 mb-4">

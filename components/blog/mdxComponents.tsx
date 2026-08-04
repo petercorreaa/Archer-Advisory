@@ -4,7 +4,7 @@ export const mdxComponents: MDXComponents = {
   h2: ({ children, ...props }) => (
     <h2
       className="font-heading font-bold text-ink mt-10 mb-4"
-      style={{ fontSize: "clamp(1.35rem, 2.5vw, 1.7rem)", lineHeight: 1.12 }}
+      style={{ fontSize: "clamp(1.25rem, 2.5vw, 1.7rem)", lineHeight: 1.12 }}
       {...props}
     >
       {children}

@@ -137,7 +137,7 @@ export function FAQPage() {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 1024px)", () => {
         // Page header
         gsap
           .timeline({ delay: 0.15 })
@@ -209,7 +209,7 @@ export function FAQPage() {
         });
       });
 
-      mm.add("(prefers-reduced-motion: reduce)", () => {
+      mm.add("(prefers-reduced-motion: reduce), (max-width: 1023px)", () => {
         gsap.set(
           ".faq-word, .faq-fade, .js-faq-group-header, .js-faq-item",
           { opacity: 1, y: 0, x: 0 }
@@ -259,7 +259,7 @@ export function FAQPage() {
           <h1
             className="text-white max-w-3xl"
             style={{
-              fontSize: "clamp(2.6rem, 5.5vw, 4.25rem)",
+              fontSize: "clamp(1.95rem, 5.5vw, 4.25rem)",
               lineHeight: 1.06,
               letterSpacing: "-0.02em",
             }}
@@ -289,12 +289,12 @@ export function FAQPage() {
 
             {/* ── Left: sticky category nav (desktop) ── */}
             <nav aria-label="FAQ categories" className="hidden lg:block">
-              <ul className="sticky top-[120px] space-y-1">
+              <ul className="js-sticky-aside sticky top-[120px] space-y-1">
                 {FAQ_CATEGORIES.map((cat) => (
                   <li key={cat.id}>
                     <a
                       href={`#${cat.id}`}
-                      className="block py-1.5 px-3 text-base font-body text-ink/45 rounded
+                      className="js-tap-link block py-1.5 px-3 text-base font-body text-ink/45 rounded
                                  hover:text-ink/80 transition-colors duration-150
                                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/40"
                     >

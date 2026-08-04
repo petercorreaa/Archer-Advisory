@@ -79,7 +79,7 @@ export function HomePage() {
       const mm = gsap.matchMedia();
 
       // ── Full-motion experience ─────────────────────────────────────
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 1024px)", () => {
         // Hero — staggered word reveal, runs once on load
         gsap
           .timeline({ delay: 0.15 })
@@ -222,7 +222,7 @@ export function HomePage() {
       });
 
       // ── Reduced-motion: show everything at final state immediately ─
-      mm.add("(prefers-reduced-motion: reduce)", () => {
+      mm.add("(prefers-reduced-motion: reduce), (max-width: 1023px)", () => {
         gsap.set(
           ".hero-word, .hero-fade, .js-reveal, .js-why-archer, .js-why-point, .js-diff-line, .js-service-card, .js-testimonial-card",
           { opacity: 1, y: 0, x: 0, scale: 1 }
@@ -292,7 +292,7 @@ export function HomePage() {
             {/* Headline — each word is individually animated */}
             <h1
               className="text-white mb-9"
-              style={{ fontSize: "clamp(3rem, 6.5vw, 5.25rem)", lineHeight: 1.04, letterSpacing: "-0.02em" }}
+              style={{ fontSize: "clamp(2.1rem, 6.5vw, 5.25rem)", lineHeight: 1.04, letterSpacing: "-0.02em" }}
             >
               {HEADLINE.map((line, li) => (
                 <span key={li} className="block">
@@ -415,7 +415,7 @@ export function HomePage() {
               <div className="p-10 lg:p-16">
                 <h2
                   className="js-diff-line text-white mb-8"
-                  style={{ lineHeight: 1.05, fontSize: "clamp(2rem, 4vw, 3rem)" }}
+                  style={{ lineHeight: 1.05, fontSize: "clamp(1.6rem, 4vw, 3rem)" }}
                 >
                   Compliance beyond accounting.
                 </h2>
@@ -430,7 +430,7 @@ export function HomePage() {
                 </p>
                 <Link
                   href="/services"
-                  className="js-diff-line inline-flex items-center gap-2.5 font-heading font-semibold text-sm
+                  className="js-diff-line js-tap-link inline-flex items-center gap-2.5 font-heading font-semibold text-sm
                              text-white/80 border-b border-white/30 pb-0.5
                              hover:text-white hover:border-white transition-colors duration-200"
                 >
@@ -548,7 +548,7 @@ export function HomePage() {
                 <p
                   className="js-stat-value font-heading font-bold text-white"
                   style={{
-                    fontSize: "clamp(2.75rem, 5.5vw, 4.25rem)",
+                    fontSize: "clamp(2rem, 5.5vw, 4.25rem)",
                     lineHeight: 1,
                     letterSpacing: "-0.02em",
                   }}

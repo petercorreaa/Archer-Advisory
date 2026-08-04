@@ -43,15 +43,37 @@ export function Header() {
 
   // Lock scroll while overlay is open. Lenis drives scrolling, so `overflow:
   // hidden` alone is ignored — we must also stop/start the Lenis instance.
+  // `position: fixed` on body is what actually holds iOS Safari still.
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    if (menuOpen) stopScroll();
-    else startScroll();
-    return () => {
-      document.body.style.overflow = "";
-      startScroll();
-    };
+    if (menuOpen) {
+      const y = window.scrollY;
+      document.body.style.overflow = "hidden";
+      stopScroll();
+      return () => {
+        document.body.style.overflow = "";
+        startScroll();
+        window.scrollTo(0, y);
+      };
+    }
+    document.body.style.overflow = "";
+    startScroll();
   }, [menuOpen]);
+
+  // Close on Escape — the overlay is a modal surface, so it must be dismissable
+  // from the keyboard.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  // Close on any route change, not just on a link tap inside the menu.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
   const close = () => setMenuOpen(false);
 
@@ -71,13 +93,14 @@ export function Header() {
           "rounded-2xl",
           // Transition
           "transition-all duration-300 ease-in-out",
-          // Resting: light background + subtle border
+          // Resting: light background + subtle border.
+          // Compact vertical padding on mobile; lg: restores the desktop values.
           scrolled
-            ? "py-5   bg-white/95 backdrop-blur-md border border-ink/10 shadow-[0_8px_32px_rgba(26,26,26,0.13)]"
-            : "py-6   bg-white/88 backdrop-blur-sm border border-ink/6  shadow-[0_4px_20px_rgba(26,26,26,0.08)]"
+            ? "py-2.5 lg:py-5 bg-white/95 backdrop-blur-md border border-ink/10 shadow-[0_8px_32px_rgba(26,26,26,0.13)]"
+            : "py-3   lg:py-6 bg-white/88 backdrop-blur-sm border border-ink/6  shadow-[0_4px_20px_rgba(26,26,26,0.08)]"
         )}
       >
-        <div className="flex items-center justify-between gap-8 px-3 lg:px-5">
+        <div className="flex items-center justify-between gap-4 lg:gap-8 px-3 lg:px-5">
           {/* Wordmark */}
           <Link
             href="/"
@@ -88,14 +111,14 @@ export function Header() {
                 scrollToTop();
               }
             }}
-            className="shrink-0 focus-visible:outline-none focus-visible:ring-2
+            className="js-tap-link shrink-0 focus-visible:outline-none focus-visible:ring-2
                        focus-visible:ring-brand-orange/50 focus-visible:ring-offset-2 rounded-sm"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo-orange.png"
               alt="Archer Advisory"
-              className="h-12 w-auto"
+              className="h-8 lg:h-12 w-auto"
             />
           </Link>
 
@@ -121,18 +144,28 @@ export function Header() {
 
           {/* CTA + hamburger */}
           <div className="flex items-center gap-3 shrink-0">
-            <Button href="/contact" size="lg" className="hidden lg:inline-flex">
-              Book a consultation
-            </Button>
+            {/*
+             * Wrapper carries the `hidden lg:flex`, NOT the Button. `cn()` is
+             * plain clsx with no conflict resolution, and Tailwind emits
+             * `.inline-flex` after `.hidden`, so a `hidden` passed via the
+             * Button's className lost to the base `inline-flex` — which made
+             * this CTA render on mobile and push the hamburger off-screen.
+             */}
+            <div className="hidden lg:flex items-center">
+              <Button href="/contact" size="lg">
+                Book a consultation
+              </Button>
+            </div>
 
-            {/* Hamburger — animated to ✕ when open */}
+            {/* Hamburger — animated to ✕ when open. lg:hidden, so sizing it
+                to a 44px touch target has no desktop effect. */}
             <button
               type="button"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen((o) => !o)}
-              className="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-[5px]
+              className="lg:hidden w-11 h-11 -mr-1 flex flex-col items-center justify-center gap-[5px]
                          focus-visible:outline-none focus-visible:ring-2
                          focus-visible:ring-brand-orange/40 focus-visible:ring-offset-2 rounded-md"
             >
@@ -165,13 +198,22 @@ export function Header() {
         aria-label="Scroll to top"
         onClick={scrollToTop}
         className={cn(
-          "fixed bottom-6 right-6 z-50 w-10 h-10 rounded-full",
+          // z-30 keeps it *below* the mobile menu overlay (z-40); at z-50 it
+          // floated on top of the open menu. Nothing else occupies 30–50 on
+          // desktop, so stacking there is visually unchanged.
+          "fixed bottom-6 right-6 z-30 w-11 h-11 lg:w-10 lg:h-10 rounded-full",
           "bg-white border border-ink/10 shadow-[0_4px_16px_rgba(26,26,26,0.12)]",
           "flex items-center justify-center text-ink/50 hover:text-brand-orange",
           "hover:border-brand-orange/30 hover:shadow-[0_4px_20px_rgba(207,67,43,0.15)]",
           "transition-all duration-300 ease-in-out",
-          scrolled ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 translate-y-3 pointer-events-none"
+          scrolled && !menuOpen
+            ? "opacity-100 translate-y-0 pointer-events-auto"
+            : "opacity-0 translate-y-3 pointer-events-none"
         )}
+        style={{
+          bottom: "calc(1.5rem + env(safe-area-inset-bottom))",
+          right: "calc(1.5rem + env(safe-area-inset-right))",
+        }}
       >
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <polyline points="2 9 7 4 12 9" />
@@ -182,13 +224,20 @@ export function Header() {
       <div
         id="mobile-menu"
         aria-hidden={!menuOpen}
+        // `inert` keeps the links out of the tab order while the menu is
+        // closed — without it they stay focusable behind the page.
+        inert={!menuOpen}
         className={cn(
-          "fixed inset-0 z-40 flex flex-col bg-white lg:hidden",
+          "fixed inset-0 z-40 flex flex-col bg-white lg:hidden overflow-y-auto overscroll-contain",
           "transition-opacity duration-300 ease-in-out",
           menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         )}
+        style={{
+          paddingTop: "env(safe-area-inset-top)",
+          paddingBottom: "env(safe-area-inset-bottom)",
+        }}
       >
-        <div className="flex-1 flex flex-col justify-center px-6 pt-28">
+        <div className="flex-1 flex flex-col justify-center px-6 py-24">
           <ul ref={mobileLinksRef} className="space-y-1" aria-label="Mobile navigation">
             {NAV.map(({ href, label }) => (
               <li key={href}>

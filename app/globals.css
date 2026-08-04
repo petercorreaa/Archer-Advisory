@@ -61,16 +61,21 @@
     color: var(--foreground);
   }
 
+  /*
+   * Only the clamp MIN was lowered for phones. At >=1024px the vw term
+   * already exceeds the old min in every case, so desktop sizes are
+   * unchanged — the min only governs narrow viewports.
+   */
   h1 {
-    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-size: clamp(1.9rem, 5vw, 4rem);
   }
 
   h2 {
-    font-size: clamp(2rem, 4vw, 3rem);
+    font-size: clamp(1.6rem, 4vw, 3rem);
   }
 
   h3 {
-    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-size: clamp(1.3rem, 3vw, 2rem);
     font-weight: 600;
   }
 }
@@ -171,5 +176,118 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   MOBILE LAYER
+   Everything below is fenced inside max-width media queries (or targets
+   touch/no-hover devices), so none of it can apply at desktop widths.
+   The desktop breakpoint for this site is lg = 1024px.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Global mobile hygiene ─────────────────────────────────────────── */
+html {
+  /* Stop iOS from inflating text in landscape. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  /* Grey flash on tap looks broken on a branded site; use a faint brand tint. */
+  -webkit-tap-highlight-color: rgb(207 67 43 / 0.12);
+}
+
+/*
+ * Neutralise hover-only affordances on touch. Tailwind v4 already scopes its
+ * `hover:` variant to (hover:hover), but hand-written group-hover reveals and
+ * transitions still stick after a tap on touch devices — reveal them instead.
+ */
+@media (hover: none) {
+  .group:active .group-hover\:opacity-100,
+  .group .group-hover\:opacity-100 {
+    opacity: 1;
+  }
+  .group .group-hover\:translate-y-0 {
+    --tw-translate-y: 0;
+    translate: var(--tw-translate-x, 0) 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  /*
+   * iOS Safari's collapsing address bar makes 100vh taller than the visible
+   * area, which pushed hero content under the fold. svh is the stable
+   * "small viewport" height, so the hero always fits.
+   */
+  .js-hero {
+    min-height: 100svh;
+  }
+
+  /*
+   * Kill the scroll-jacked slide-over on small screens. On desktop "Why
+   * Archer" sticks while the Differentiator panel slides over it; on mobile
+   * that pinning fights native momentum scroll and traps a full-viewport
+   * section under the header.
+   */
+  .js-why-archer {
+    position: static !important;
+    min-height: 0 !important;
+  }
+
+  /* Sidebars that stick beside long-form content are pointless once the
+     grid has collapsed to one column. */
+  .js-sticky-aside {
+    position: static !important;
+    top: auto !important;
+  }
+}
+
+/* ── Vertical rhythm ──────────────────────────────────────────────────
+   Section padding is authored for desktop (py-28 = 112px top AND bottom).
+   On a phone that reads as endless empty space, so tighten the shared
+   spacing utilities below md. Unlayered rules beat Tailwind's utilities
+   layer, and the media query keeps this off tablet/desktop entirely.     */
+@media (max-width: 767px) {
+  .py-28 { padding-block: 3.5rem; }   /* 112px → 56px */
+  .py-24 { padding-block: 3rem; }     /*  96px → 48px */
+  .py-20 { padding-block: 3rem; }     /*  80px → 48px */
+  .py-16 { padding-block: 2.5rem; }   /*  64px → 40px */
+
+  .mb-16 { margin-bottom: 2.5rem; }
+  .mb-14 { margin-bottom: 2.25rem; }
+  .gap-24 { gap: 3rem; }
+
+  /* Hero blocks carry their own oversized clearance for the fixed header. */
+  .pt-36 { padding-top: 6rem; }
+  .pt-44 { padding-top: 6rem; }
+  .pb-32 { padding-bottom: 3.5rem; }
+  .pb-40 { padding-bottom: 3.5rem; }
+}
+
+/* ── Touch targets ────────────────────────────────────────────────────
+   Text links in the footer, team cards and service rows render ~22–25px
+   tall. Give them a 44px hit area on touch layouts without changing how
+   they look on desktop.                                                  */
+@media (max-width: 1023px) {
+  .js-tap,
+  .js-tap-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .js-tap-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  /*
+   * The process panel reserves 480px per step so the pinned desktop version
+   * never reflows between steps. Once the section is a plain stacked list on
+   * mobile that reservation is just dead space.
+   */
+  [data-process-sticky] .relative[style*="480px"] {
+    min-height: 0 !important;
   }
 }

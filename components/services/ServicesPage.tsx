@@ -98,13 +98,11 @@ export function ServicesPage() {
   const processOuterRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const processOuter = processOuterRef.current;
-
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
       // ── Full-motion ──────────────────────────────────────────────────
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 1024px)", () => {
         // Page header — word stagger
         gsap
           .timeline({ delay: 0.15 })
@@ -151,38 +149,33 @@ export function ServicesPage() {
           );
         });
 
-        // Service image panel parallax — inner div moves inside clipped outer
-        gsap.utils.toArray<HTMLElement>(".js-svc-img-inner").forEach((inner) => {
-          gsap.to(inner, {
-            yPercent: 20,
-            ease: "none",
+        // Service ledger rows — numeral, lead copy, then outcomes cascade in
+        gsap.utils.toArray<HTMLElement>(".js-svc-row").forEach((row) => {
+          const tl = gsap.timeline({
             scrollTrigger: {
-              trigger: inner.parentElement,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
+              trigger: row,
+              start: "top 80%",
+              toggleActions: "play none none none",
             },
           });
-        });
 
-        // Service text columns — alternate slide direction
-        gsap.utils.toArray<HTMLElement>(".js-svc-text").forEach((el) => {
-          const dir = el.dataset.dir === "right" ? 32 : -32;
-          gsap.fromTo(
-            el,
-            { x: dir, opacity: 0 },
-            {
-              x: 0,
-              opacity: 1,
-              duration: 1,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: el,
-                start: "top 82%",
-                toggleActions: "play none none none",
-              },
-            }
-          );
+          tl.fromTo(
+            row.querySelector(".js-svc-num"),
+            { x: -28, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.7, ease: "power2.out" }
+          )
+            .fromTo(
+              row.querySelector(".js-svc-lead"),
+              { y: 26, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" },
+              "-=0.45"
+            )
+            .fromTo(
+              row.querySelectorAll(".js-svc-outcome"),
+              { y: 16, opacity: 0 },
+              { y: 0, opacity: 1, stagger: 0.055, duration: 0.5, ease: "power2.out" },
+              "-=0.4"
+            );
         });
 
         // Compliance panel entrance (same as Home differentiator)
@@ -266,9 +259,9 @@ export function ServicesPage() {
 
       // ── Reduced-motion: snap all animated targets to final state ──────
       // (CSS handles the process section layout collapse via globals.css)
-      mm.add("(prefers-reduced-motion: reduce)", () => {
+      mm.add("(prefers-reduced-motion: reduce), (max-width: 1023px)", () => {
         gsap.set(
-          ".svc-word, .svc-fade, .js-reveal, .js-svc-text, .js-compliance-panel, .js-pillar-card, .js-process-step, .js-process-nav",
+          ".svc-word, .svc-fade, .js-reveal, .js-svc-num, .js-svc-lead, .js-svc-outcome, .js-compliance-panel, .js-pillar-card, .js-process-step, .js-process-nav",
           { opacity: 1, y: 0, x: 0, scale: 1 }
         );
       });
@@ -308,7 +301,7 @@ export function ServicesPage() {
           </p>
           <h1
             className="text-white max-w-4xl"
-            style={{ fontSize: "clamp(2.8rem, 6vw, 4.75rem)", lineHeight: 1.06, letterSpacing: "-0.02em" }}
+            style={{ fontSize: "clamp(2rem, 6vw, 4.75rem)", lineHeight: 1.06, letterSpacing: "-0.02em" }}
           >
             {PAGE_HEADLINE.map((line, li) => (
               <span key={li} className="block">
@@ -328,100 +321,96 @@ export function ServicesPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-          2. CORE SERVICES — 4 alternating rows
+          2. CORE SERVICES — numbered editorial ledger rows
+          Image-free: the oversized outlined numeral carries the visual
+          weight, and each row splits into "what it is" / "what's included".
       ══════════════════════════════════════════════════════════════════ */}
       <section className="bg-white">
-        {SERVICES.map((svc, i) => {
-          const isEven = i % 2 === 0; // even → text left, image right
-          return (
-            <div
-              key={svc.n}
-              className="border-t border-ink/8 py-20 lg:py-28"
-            >
-              <Container>
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        {SERVICES.map((svc) => (
+          <div
+            key={svc.n}
+            className="js-svc-row group relative border-t border-ink/8
+                       transition-colors duration-500 ease-brand hover:bg-brand-sand/25"
+          >
+            {/* Orange rule that draws across the top edge on hover */}
+            <span
+              aria-hidden="true"
+              className="absolute top-0 left-0 h-px w-0 bg-brand-orange
+                         transition-all duration-700 ease-brand group-hover:w-full"
+            />
 
-                  {/* Text column */}
-                  <div
-                    className={`js-svc-text ${!isEven ? "lg:col-start-2 lg:row-start-1" : ""}`}
-                    data-dir={isEven ? "left" : "right"}
+            <Container className="py-16 lg:py-24">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-8">
+
+                {/* Numeral — outlined, fills orange on hover */}
+                <div className="lg:col-span-2">
+                  <span
+                    aria-hidden="true"
+                    className="js-svc-num block font-heading font-bold leading-none select-none
+                               text-transparent transition-colors duration-500 ease-brand
+                               group-hover:text-brand-orange/90"
+                    style={{
+                      fontSize: "clamp(2.5rem, 7vw, 5.5rem)",
+                      WebkitTextStroke: "1.5px rgba(26,26,26,0.18)",
+                    }}
                   >
-                    {/* Service number */}
-                    <div className="mb-3">
-                      <span className="font-heading font-bold text-2xl text-ink/20">{svc.n}</span>
-                    </div>
+                    {svc.n}
+                  </span>
+                </div>
 
-                    <h2
-                      className="text-ink mb-5"
-                      style={{ fontSize: "clamp(1.6rem, 3vw, 2.25rem)", lineHeight: 1.1 }}
-                    >
-                      {svc.title}
-                    </h2>
-                    <p className="text-base text-ink/65 leading-relaxed mb-8">{svc.description}</p>
-
-                    {/* Outcome bullets */}
-                    <ul className="space-y-3 mb-10">
-                      {svc.outcomes.map((out) => (
-                        <li key={out} className="flex items-start gap-3">
-                          <span
-                            aria-hidden="true"
-                            className="mt-1.5 w-4 h-4 rounded-full border border-brand-orange/40 flex items-center justify-center shrink-0"
-                          >
-                            <svg width="8" height="6" viewBox="0 0 8 6" fill="none">
-                              <path d="M1 3l2 2 4-4" stroke="#CF432B" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                          </span>
-                          <span className="text-base text-ink/65 leading-relaxed">{out}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <Link
-                      href="/contact"
-                      className="inline-flex items-center gap-2 font-heading font-semibold text-sm text-brand-orange
-                                 border-b border-brand-orange/30 pb-0.5 hover:border-brand-orange
-                                 transition-colors duration-200"
-                    >
-                      Discuss this service <span aria-hidden="true">→</span>
-                    </Link>
-                  </div>
-
-                  {/* Image column */}
-                  <div
-                    className={`js-svc-text ${!isEven ? "lg:col-start-1 lg:row-start-1" : ""}`}
-                    data-dir={isEven ? "right" : "left"}
+                {/* What it is */}
+                <div className="js-svc-lead lg:col-span-5">
+                  <h2
+                    className="text-ink mb-5"
+                    style={{ fontSize: "clamp(1.4rem, 3vw, 2.25rem)", lineHeight: 1.1 }}
                   >
-                    <div
-                      className="relative overflow-hidden rounded-2xl"
-                      style={{ height: "clamp(320px, 45vw, 560px)" }}
+                    {svc.title}
+                  </h2>
+                  <p className="text-base text-ink/65 leading-relaxed mb-8">{svc.description}</p>
+
+                  <Link
+                    href={`/services/${svc.slug}`}
+                    className="js-tap-link inline-flex items-center gap-2 font-heading font-semibold text-sm text-brand-orange
+                               border-b border-brand-orange/30 pb-0.5 hover:border-brand-orange
+                               transition-colors duration-200"
+                  >
+                    Explore this service
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform duration-300 ease-brand group-hover:translate-x-1"
                     >
-                      <div
-                        className="js-svc-img-inner absolute inset-x-0 will-change-transform"
-                        style={{
-                          top: "-15%", bottom: "-15%",
-                          backgroundImage: `url(${svc.imgUrl})`,
-                          backgroundSize: "cover",
-                          backgroundPosition: "center",
-                        }}
-                      />
-                      {/* Service label watermark */}
-                      <div className="absolute bottom-6 left-6">
+                      →
+                    </span>
+                  </Link>
+                </div>
+
+                {/* What's included */}
+                <div className="js-svc-outcomes lg:col-span-5">
+                  <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/35 mb-6">
+                    What&rsquo;s included
+                  </p>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+                    {svc.outcomes.map((out) => (
+                      <li key={out} className="js-svc-outcome flex items-start gap-3">
                         <span
                           aria-hidden="true"
-                          className="font-heading font-bold text-white/20 select-none"
-                          style={{ fontSize: "4rem", lineHeight: 1 }}
+                          className="mt-1.5 w-4 h-4 rounded-full border border-brand-orange/40
+                                     flex items-center justify-center shrink-0"
                         >
-                          {svc.n}
+                          <svg width="8" height="6" viewBox="0 0 8 6" fill="none">
+                            <path d="M1 3l2 2 4-4" stroke="#CF432B" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
                         </span>
-                      </div>
-                    </div>
-                  </div>
-
+                        <span className="text-base text-ink/65 leading-relaxed">{out}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </Container>
-            </div>
-          );
-        })}
+
+              </div>
+            </Container>
+          </div>
+        ))}
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
@@ -463,7 +452,7 @@ export function ServicesPage() {
                   </p>
                   <h3
                     className="text-white"
-                    style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)", lineHeight: 1.07 }}
+                    style={{ fontSize: "clamp(1.5rem, 3.5vw, 2.6rem)", lineHeight: 1.07 }}
                   >
                     Compliance beyond accounting.
                   </h3>
@@ -558,7 +547,7 @@ export function ServicesPage() {
 
                 {/* Left: step navigation */}
                 <div className="flex flex-col justify-center gap-4 lg:gap-6">
-                  {PROCESS_STEPS.map((step, i) => (
+                  {PROCESS_STEPS.map((step) => (
                     <div
                       key={step.n}
                       className="js-process-nav flex items-center gap-4"
@@ -584,14 +573,14 @@ export function ServicesPage() {
                       <span
                         aria-hidden="true"
                         className="font-heading font-bold text-ink/[0.04] select-none mb-2"
-                        style={{ fontSize: "6rem", lineHeight: 1.2 }}
+                        style={{ fontSize: "clamp(2.75rem, 12.5vw, 6rem)", lineHeight: 1.2 }}
                       >
                         {step.n}
                       </span>
 
                       <h3
                         className="font-heading font-bold text-ink mb-4"
-                        style={{ fontSize: "clamp(1.5rem, 3vw, 2.1rem)", lineHeight: 1.1 }}
+                        style={{ fontSize: "clamp(1.35rem, 3vw, 2.1rem)", lineHeight: 1.1 }}
                       >
                         {step.headline}
                       </h3>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Libre_Franklin, Nunito } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
@@ -52,6 +52,18 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * `viewport-fit=cover` lets the page paint into the notch/home-indicator
+ * area; fixed elements opt back out with env(safe-area-inset-*).
+ * `maximumScale` is deliberately left unset so pinch-zoom stays available.
+ */
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#090914",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -62,9 +74,6 @@ export default function RootLayout({
       lang="en"
       className={`${libreFranklin.variable} ${nunito.variable} h-full`}
     >
-      <head>
-        <meta name="theme-color" content="#090914" />
-      </head>
       <body className="min-h-full flex flex-col font-body">
         <Preloader />
         <SmoothScrollProvider>

@@ -27,7 +27,7 @@ export function BlogPage({ posts }: Props) {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 1024px)", () => {
         gsap
           .timeline({ delay: 0.15 })
           .fromTo(
@@ -54,7 +54,7 @@ export function BlogPage({ posts }: Props) {
         });
       });
 
-      mm.add("(prefers-reduced-motion: reduce)", () => {
+      mm.add("(prefers-reduced-motion: reduce), (max-width: 1023px)", () => {
         gsap.set(".blog-word, .blog-fade", { opacity: 1, y: 0 });
       });
     }, rootRef);
@@ -126,7 +126,7 @@ export function BlogPage({ posts }: Props) {
           <h1
             className="text-white max-w-2xl"
             style={{
-              fontSize: "clamp(2.6rem, 5.5vw, 4.25rem)",
+              fontSize: "clamp(1.95rem, 5.5vw, 4.25rem)",
               lineHeight: 1.06,
               letterSpacing: "-0.02em",
             }}

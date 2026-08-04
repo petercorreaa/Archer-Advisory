@@ -19,7 +19,7 @@ export function ServiceDetailPage({ service, otherServices }: Props) {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 1024px)", () => {
         gsap
           .timeline({ delay: 0.1 })
           .fromTo(
@@ -69,7 +69,7 @@ export function ServiceDetailPage({ service, otherServices }: Props) {
         );
       });
 
-      mm.add("(prefers-reduced-motion: reduce)", () => {
+      mm.add("(prefers-reduced-motion: reduce), (max-width: 1023px)", () => {
         gsap.set(".svcd-word, .svcd-fade, .svcd-outcome, .svcd-other-card", {
           opacity: 1,
           y: 0,
@@ -112,7 +112,7 @@ export function ServiceDetailPage({ service, otherServices }: Props) {
         <Container className="relative z-10 pt-36 pb-16 lg:pt-40 lg:pb-20">
           <Link
             href="/services"
-            className="svcd-fade inline-flex items-center gap-2 text-base text-white/45
+            className="svcd-fade js-tap-link inline-flex items-center gap-2 text-base text-white/45
                        hover:text-white/75 transition-colors duration-200 mb-8 group"
           >
             <span aria-hidden="true" className="group-hover:-translate-x-0.5 transition-transform duration-200">←</span>
@@ -125,7 +125,7 @@ export function ServiceDetailPage({ service, otherServices }: Props) {
 
           <h1
             className="text-white max-w-3xl"
-            style={{ fontSize: "clamp(2.4rem, 5vw, 3.75rem)", lineHeight: 1.08, letterSpacing: "-0.02em" }}
+            style={{ fontSize: "clamp(1.9rem, 5vw, 3.75rem)", lineHeight: 1.08, letterSpacing: "-0.02em" }}
           >
             {service.title.split(" ").map((word, wi, arr) => (
               <span
@@ -193,7 +193,7 @@ export function ServiceDetailPage({ service, otherServices }: Props) {
                 <span
                   aria-hidden="true"
                   className="font-heading font-bold text-white/20 select-none"
-                  style={{ fontSize: "4rem", lineHeight: 1 }}
+                  style={{ fontSize: "clamp(2.25rem, 8.33vw, 4rem)", lineHeight: 1 }}
                 >
                   {service.n}
                 </span>

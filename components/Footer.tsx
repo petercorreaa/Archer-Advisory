@@ -55,7 +55,7 @@ export function Footer() {
                 <li key={href}>
                   <Link
                     href={href}
-                    className="text-base text-ink/65 hover:text-ink transition-colors duration-200"
+                    className="js-tap-link text-base text-ink/65 hover:text-ink transition-colors duration-200"
                   >
                     {label}
                   </Link>
@@ -74,7 +74,7 @@ export function Footer() {
                 <li key={service}>
                   <Link
                     href="/services"
-                    className="text-base text-ink/65 hover:text-ink transition-colors duration-200"
+                    className="js-tap-link text-base text-ink/65 hover:text-ink transition-colors duration-200"
                   >
                     {service}
                   </Link>
@@ -111,7 +111,7 @@ export function Footer() {
             All consultations are strictly confidential.{" "}
             <Link
               href="/contact"
-              className="font-semibold text-brand-orange hover:underline underline-offset-2"
+              className="js-tap-link font-semibold text-brand-orange hover:underline underline-offset-2"
             >
               Schedule your free consultation →
             </Link>
@@ -137,7 +137,7 @@ function SocialLink({
       aria-label={label}
       target="_blank"
       rel="noopener noreferrer"
-      className="w-9 h-9 flex items-center justify-center rounded-full border border-ink/15
+      className="js-tap-icon w-9 h-9 flex items-center justify-center rounded-full border border-ink/15
                  text-ink/50 hover:text-ink hover:border-ink/30 transition-colors duration-200"
     >
       {children}

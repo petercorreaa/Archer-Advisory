@@ -10,7 +10,10 @@ const config: Config = {
     container: {
       center: true,
       padding: {
-        DEFAULT: "0.5rem",
+        // 0.5rem (8px) left content nearly flush to the screen edge on
+        // phones. Bumped the small-screen gutter only; `lg` keeps the
+        // exact 0.75rem desktop value, so ≥1024px is unchanged.
+        DEFAULT: "1.25rem",
         lg: "0.75rem",
       },
       screens: {
