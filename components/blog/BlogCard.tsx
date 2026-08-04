@@ -104,16 +104,16 @@ export function BlogCard({ post, className = "" }: Props) {
         </h2>
 
         {/* Excerpt */}
-        <p className="text-sm text-ink/55 leading-relaxed line-clamp-3 flex-1 mb-5">
+        <p className="text-base text-ink/55 leading-relaxed line-clamp-3 flex-1 mb-5">
           {post.excerpt}
         </p>
 
         {/* Meta footer */}
         <div className="flex items-center justify-between pt-4 border-t border-ink/6">
-          <span className="text-xs text-ink/35 font-body">{post.author}</span>
+          <span className="text-sm text-ink/35 font-body">{post.author}</span>
           <time
             dateTime={post.date}
-            className="text-xs text-ink/35 font-body"
+            className="text-sm text-ink/35 font-body"
           >
             {formatDate(post.date)}
           </time>

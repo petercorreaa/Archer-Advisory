@@ -40,7 +40,7 @@ export function CTABanner() {
                 Ready to take control of your firm's finances?
               </h2>
               <p className="text-base lg:text-lg text-white/62 leading-relaxed">
-                Book a free 30-minute consultation. No commitment — just clear answers
+                Book a free 30-minute consultation. No commitment, just clear answers
                 from an advisor who understands law firm accounting.
               </p>
             </div>

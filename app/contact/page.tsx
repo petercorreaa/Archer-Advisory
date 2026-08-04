@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "Book a confidential consultation with Archer Advisory or send us a message. We work exclusively with law firms on trust accounting, compliance, and financial management.",
   openGraph: {
-    title: "Contact — Archer Advisory",
+    title: "Contact - Archer Advisory",
     description:
       "Book a confidential consultation or send a message. No obligation, no sales process.",
     url: "/contact",

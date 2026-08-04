@@ -6,9 +6,9 @@ export const metadata: Metadata = {
   description:
     "Archer Advisory delivers trust accounting, AML compliance, legal billing, and financial management services built exclusively for law firms.",
   openGraph: {
-    title: "Archer Advisory — Legal Accounting & Compliance for Law Firms",
+    title: "Archer Advisory - Legal Accounting & Compliance for Law Firms",
     description:
-      "Trust accounting, AML compliance, legal billing, and financial management advisory — built exclusively for law firms.",
+      "Trust accounting, AML compliance, legal billing, and financial management advisory, built exclusively for law firms.",
     url: "/",
   },
 };

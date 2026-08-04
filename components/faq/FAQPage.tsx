@@ -294,7 +294,7 @@ export function FAQPage() {
                   <li key={cat.id}>
                     <a
                       href={`#${cat.id}`}
-                      className="block py-1.5 px-3 text-sm font-body text-ink/45 rounded
+                      className="block py-1.5 px-3 text-base font-body text-ink/45 rounded
                                  hover:text-ink/80 transition-colors duration-150
                                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/40"
                     >

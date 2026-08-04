@@ -2,6 +2,22 @@
 @config "../tailwind.config.ts";
 
 /*
+ * Body-text readability bump. Headings use hardcoded clamp() sizes (see the
+ * h1–h3 rules below) and are unaffected by this — only the text-xs/sm/base/lg
+ * utility scale used for paragraphs, labels, and captions site-wide changes.
+ */
+@theme {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.75rem;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.875rem;
+}
+
+/*
  * Archer Advisory brand foundation.
  * Clean, corporate. White by default; sand surfaces are opt-in via <Section surface="sand">.
  */

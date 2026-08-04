@@ -5,111 +5,36 @@ import Link from "next/link";
 import { Container } from "@/components/Container";
 import { Button } from "@/components/Button";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { SERVICES } from "@/lib/services";
 
 // ── Static data ────────────────────────────────────────────────────────────
 
-const SERVICES = [
-  {
-    n: "01",
-    title: "Trust Accounting & Reconciliation",
-    description:
-      "Comprehensive daily, monthly, and quarterly reconciliation services keeping your IOLTA and client trust accounts perpetually audit-ready. We work within your practice management system to reconcile matter-level balances to the day.",
-    outcomes: [
-      "Daily three-way reconciliations (bank × ledger × matter balances)",
-      "IOLTA compliance across all trust and escrow accounts",
-      "Matter-level trust transaction reporting",
-      "Audit-ready workpapers prepared quarterly",
-      "Bar association examination support and representation",
-      "Client disbursement tracking and historical reporting",
-    ],
-    imgUrl: "https://images.unsplash.com/photo-1707157284454-553ef0a4ed0d?auto=format&fit=crop&w=1200&q=80",
-  },
-  {
-    n: "02",
-    title: "Legal Billing & Matter Management",
-    description:
-      "End-to-end billing oversight from timekeeper rate setting to LEDES e-billing submission and collections follow-up. We integrate with your DMS and practice management platform to eliminate billing friction and capture revenue that would otherwise be written off.",
-    outcomes: [
-      "Timekeeper rate analysis and market benchmarking",
-      "LEDES e-billing setup and client portal management",
-      "Pre-bill review workflows and write-down tracking",
-      "Collections ageing reports and follow-up protocols",
-      "Matter profitability analysis per engagement",
-      "WIP and accounts receivable dashboard reporting",
-    ],
-    imgUrl: "https://images.unsplash.com/photo-1775144657566-e5b093073baf?auto=format&fit=crop&w=1200&q=80",
-  },
-  {
-    n: "03",
-    title: "Data Analytics & Reporting",
-    description:
-      "Custom financial intelligence built for law firm leadership — from practice group profitability to partner compensation models. We build the dashboards your managing partner can actually use and the reports your finance committee can act on.",
-    outcomes: [
-      "Custom KPI frameworks for firm management reporting",
-      "Profitability analysis by matter, client, and practice group",
-      "Utilisation and realisation rate dashboards",
-      "Partner compensation and equity draw modelling",
-      "Year-over-year trend analysis and revenue forecasting",
-      "Presentation-ready boardroom reporting packs",
-    ],
-    imgUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-  },
-  {
-    n: "04",
-    title: "Workflow Automation",
-    description:
-      "Integration-led automation connecting your practice management, accounting, billing, and compliance systems. We design and implement the workflows that eliminate manual handoffs, reduce reconciliation errors, and free your staff for higher-value work.",
-    outcomes: [
-      "Practice management ↔ accounting integration (Clio, MyCase, Cosmolex)",
-      "Automated trust account reconciliation workflows",
-      "E-billing submission automation for LEDES clients",
-      "Document generation and engagement letter automation",
-      "Compliance alert and exception reporting systems",
-      "Staff onboarding support and system training documentation",
-    ],
-    imgUrl: "https://images.unsplash.com/photo-1762340277219-17cba0c9bca0?auto=format&fit=crop&w=1200&q=80",
-  },
-] as const;
-
 const COMPLIANCE_PILLARS = [
   {
-    title: "Conflict Check Frameworks",
-    body: "We design and implement comprehensive conflict identification processes — integrating with your practice management system to run automated matter-level checks against your existing client and adverse-party database. We also advise on the policies governing how flagged conflicts are evaluated, documented, and resolved.",
-    detail: [
-      "Automated intake conflict screening",
-      "Adverse-party database configuration",
-      "Escalation and waiver documentation protocols",
-      "Periodic portfolio conflict review",
-    ],
+    title: "Conflict Checks & AML Compliance",
+    body: "Archer builds your firm's conflict check frameworks - automated intake screening, adverse-party database configuration, and clear escalation and waiver protocols - alongside a tailored AML compliance program covering client risk classification, enhanced due diligence, and suspicious activity monitoring with SAR filing support. Both are maintained with periodic reviews and ongoing staff training, so your compliance posture keeps pace with your practice.",
+    detail: [],
   },
   {
-    title: "AML & Know-Your-Client Compliance",
-    body: "Archer designs AML compliance programmes tailored to law firm operations — including client risk classification, enhanced due-diligence procedures, suspicious activity monitoring, and SAR filing protocols. We are conversant with FATF guidance and domestic bar obligations specific to legal professionals.",
-    detail: [
-      "Client risk tier classification framework",
-      "Enhanced due-diligence procedures for high-risk matters",
-      "Suspicious activity monitoring and SAR filing",
-      "Ongoing AML training for fee-earners and staff",
-    ],
-  },
-  {
-    title: "Trust Account Ethics & Bar Compliance",
-    body: "Beyond the numbers, we advise on the ethical duties that govern your trust accounts — from the permissible uses of client funds to the precise record-keeping obligations imposed by your state bar. We represent firms during bar association financial examinations and prepare the supporting workpapers.",
+    title: "Trust Account Ethics & Law Society Compliance",
+    body: "Beyond the numbers, we advise on the ethical duties that govern your trust accounts, from the permissible uses of client funds to the precise record-keeping obligations imposed by your Law Society. We represent firms during Law Society financial audits and prepare the supporting workpapers.",
     detail: [
       "Ethics-of-trust-accounts advisory and training",
-      "Bar examination preparation and workpaper assembly",
+      "Audit preparation and workpaper assembly",
       "Safekeeping rule compliance review",
       "Client funds usage and disbursement advisory",
     ],
   },
   {
     title: "Regulatory Filings & Reporting",
-    body: "Law firms face a growing body of mandatory financial disclosure and reporting obligations — from state bar annual financial reports to FATCA and FBAR requirements on foreign accounts. Archer prepares and files these on your behalf, ensuring accuracy and meeting all deadlines.",
+    body: "Law firms face a growing body of mandatory financial disclosure and reporting obligations, from Law Society annual financial reports to FATCA and FBAR requirements on foreign accounts. Archer prepares and files these on your behalf, ensuring accuracy and meeting all deadlines. We monitor regulatory changes across Canadian Law Societies and proactively flag anything that affects your practice.",
     detail: [
-      "State bar annual financial reporting",
+      "Law Society annual financial reporting",
+      // NOTE: FBAR is a US-specific service handled under a separate US
+      // entity; confirm with client whether to keep, remove, or footnote this
       "FATCA/FBAR disclosure for foreign account holders",
-      "Trust account overdraft notification procedures",
-      "Regulatory correspondence and examination support",
+      "Trust account shortage or overage notification procedures",
+      "Regulatory correspondence and audit support",
     ],
   },
 ];
@@ -119,31 +44,30 @@ const PROCESS_STEPS = [
     n: "01",
     title: "Discovery & Assessment",
     headline: "We begin by listening.",
-    body: "Our first engagement is a comprehensive review of your firm's current financial processes, technology stack, compliance posture, and reporting gaps. We interview your finance team, review your chart of accounts, examine your reconciliation history, and assess your compliance documentation — all before we propose a single change.",
+    body: "Our first conversation is about understanding your firm, not accessing your systems. We interview your finance team and managing partners, ask what technology and practice management platforms you run, and talk through your reconciliation history and where you feel your compliance gaps are. From there, we put together a proposal - system access and detailed review only begin once you've signed on.",
     points: [
       "Structured interviews with finance team and managing partners",
-      "Technology stack and integration audit",
-      "Historical reconciliation and compliance gap analysis",
-      "Risk-prioritised findings report delivered within 10 business days",
+      "Discussion of your current technology and practice management stack",
+      "Conversation on reconciliation history and where you see compliance gaps",
+      "Proposal delivered within 10 business days",
     ],
   },
   {
     n: "02",
     title: "Engagement Design",
     headline: "Bespoke, not templated.",
-    body: "Based on our assessment, we design a service engagement tailored to your firm's scale, practice areas, and risk profile. We document the scope, deliverables, timelines, and success criteria — and you review and approve everything before we begin. No scope creep. No surprises.",
+    body: "Based on our assessment, we design a service engagement tailored to your firm's scale, practice areas, and risk profile. We document the scope, deliverables, timelines, and success criteria, and you review and approve everything before we begin. No scope creep. No surprises.",
     points: [
       "Service scope document and deliverable schedule",
-      "Technology integration plan and system access requirements",
       "Engagement letter with clear KPIs and reporting cadence",
-      "Dedicated senior advisor assigned before engagement start",
+      "Dedicated partner assigned before engagement start",
     ],
   },
   {
     n: "03",
     title: "Implementation & Integration",
     headline: "Inside your systems, not alongside them.",
-    body: "Our advisors work directly within your existing systems — your practice management platform, your accounting software, your document management system. We do not ask you to adopt new tools to suit our workflow. We adapt to yours, then improve it from within.",
+    body: "Our advisors work directly within your existing systems - your practice management platform, your accounting software, your document management system. We do not ask you to adopt new tools to suit our workflow. We adapt to yours, then improve it from within.",
     points: [
       "Direct integration with Clio, MyCase, Cosmolex, QuickBooks, Xero",
       "Live reconciliation walkthroughs with your finance team",
@@ -155,12 +79,12 @@ const PROCESS_STEPS = [
     n: "04",
     title: "Ongoing Advisory",
     headline: "A partner, not a service ticket.",
-    body: "A dedicated senior Archer advisor is assigned to your firm for the life of the engagement. You will speak to the same person at every monthly review — someone who knows your accounts, your partners, and your history. Proactive alerts, quarterly strategic reviews, and 24/7 availability for urgent compliance matters.",
+    body: "A dedicated Archer partner is assigned to your firm for the life of the engagement. You will speak to the same person at every monthly review, someone who knows your accounts, your partners, and your history. Proactive alerts, quarterly strategic reviews with managing partners, and fast response times during the workweek, typically within an hour.",
     points: [
-      "Named senior advisor for the life of the engagement",
+      "Named partner for the life of the engagement",
       "Monthly reporting and management accounts delivery",
       "Quarterly strategic review with managing partners",
-      "24/7 access for urgent compliance and trust account queries",
+      "Fast response times during the workweek, typically within an hour",
     ],
   },
 ];
@@ -397,7 +321,7 @@ export function ServicesPage() {
             ))}
           </h1>
           <p className="svc-fade mt-8 max-w-xl text-lg text-white/58 leading-relaxed">
-            Purpose-built financial and compliance services for law firms — each one designed around
+            Purpose-built financial and compliance services for law firms, each one designed around
             the specific obligations, rhythms, and risks of legal practice.
           </p>
         </Container>
@@ -447,7 +371,7 @@ export function ServicesPage() {
                               <path d="M1 3l2 2 4-4" stroke="#CF432B" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
                             </svg>
                           </span>
-                          <span className="text-sm text-ink/65 leading-relaxed">{out}</span>
+                          <span className="text-base text-ink/65 leading-relaxed">{out}</span>
                         </li>
                       ))}
                     </ul>
@@ -518,7 +442,7 @@ export function ServicesPage() {
             </div>
             <div className="flex items-center">
               <p className="text-base text-ink/65 leading-relaxed">
-                Most accounting firms stop at the numbers. Archer goes further — advising your firm
+                Most accounting firms stop at the numbers. Archer goes further, advising your firm
                 on the compliance obligations that sit alongside your financial management. This is
                 the service that sets us apart, and the one our clients value most.
               </p>
@@ -546,7 +470,7 @@ export function ServicesPage() {
                 </div>
                 <p className="text-base text-white/65 leading-relaxed">
                   We advise on conflict checks, AML compliance programmes, trust account ethics, and
-                  the regulatory decisions that expose firms to professional liability — areas no
+                  the regulatory decisions that expose firms to professional liability, areas no
                   standard accounting firm covers.
                 </p>
               </div>
@@ -554,30 +478,39 @@ export function ServicesPage() {
 
             {/* Pillar cards grid */}
             <div className="js-pillars-grid grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10">
-              {COMPLIANCE_PILLARS.map((pillar) => (
-                <div key={pillar.title} className="js-pillar-card bg-white/[0.04] p-10 lg:p-12">
-                  <div className="w-6 h-px bg-white/30 mb-6" aria-hidden="true" />
-                  <h4 className="font-heading font-semibold text-white mb-4" style={{ fontSize: "1.1rem", lineHeight: 1.2 }}>
-                    {pillar.title}
-                  </h4>
-                  <p className="text-sm text-white/60 leading-relaxed mb-6">{pillar.body}</p>
-                  <ul className="space-y-2">
-                    {pillar.detail.map((d) => (
-                      <li key={d} className="flex items-start gap-3 text-xs text-white/45">
-                        <span aria-hidden="true" className="mt-0.5 text-white/30">—</span>
-                        <span>{d}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+              {COMPLIANCE_PILLARS.map((pillar, i) => {
+                const isTrailingOdd =
+                  COMPLIANCE_PILLARS.length % 2 !== 0 && i === COMPLIANCE_PILLARS.length - 1;
+                return (
+                  <div
+                    key={pillar.title}
+                    className={`js-pillar-card bg-white/[0.04] p-10 lg:p-12 ${isTrailingOdd ? "md:col-span-2" : ""}`}
+                  >
+                    <div className="w-6 h-px bg-white/30 mb-6" aria-hidden="true" />
+                    <h4 className="font-heading font-semibold text-white mb-4" style={{ fontSize: "1.1rem", lineHeight: 1.2 }}>
+                      {pillar.title}
+                    </h4>
+                    <p className="text-base text-white/60 leading-relaxed mb-6">{pillar.body}</p>
+                    {pillar.detail.length > 0 && (
+                      <ul className="space-y-2">
+                        {pillar.detail.map((d) => (
+                          <li key={d} className="flex items-start gap-3 text-sm text-white/45">
+                            <span aria-hidden="true" className="mt-0.5 text-white/30">-</span>
+                            <span>{d}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
             </div>
 
             {/* Panel footer CTA */}
             <div className="px-10 lg:px-16 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-t border-white/10">
-              <p className="text-sm text-white/55 max-w-lg leading-relaxed">
+              <p className="text-base text-white/55 max-w-lg leading-relaxed">
                 All compliance advisory services are delivered by senior practitioners with direct
-                law-society regulatory experience — not junior staff working from a checklist.
+                law-society regulatory experience, not junior staff working from a checklist.
               </p>
               <Button href="/contact" variant="ghost" className="shrink-0">
                 Schedule a compliance review
@@ -633,7 +566,7 @@ export function ServicesPage() {
                       <span className="font-heading font-bold text-xs text-brand-orange/70 w-7 shrink-0">
                         {step.n}
                       </span>
-                      <span className="font-heading font-semibold text-sm text-ink leading-snug">
+                      <span className="font-heading font-semibold text-base text-ink leading-snug">
                         {step.title}
                       </span>
                     </div>
@@ -669,7 +602,7 @@ export function ServicesPage() {
                         {step.points.map((pt) => (
                           <li key={pt} className="flex items-start gap-3">
                             <span aria-hidden="true" className="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0" />
-                            <span className="text-sm text-ink/60 leading-relaxed">{pt}</span>
+                            <span className="text-base text-ink/60 leading-relaxed">{pt}</span>
                           </li>
                         ))}
                       </ul>

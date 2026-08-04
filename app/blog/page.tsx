@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Practical guidance on trust accounting, AML compliance, legal billing, and law firm financial management from the advisors at Archer Advisory.",
   openGraph: {
-    title: "Insights — Archer Advisory",
+    title: "Insights - Archer Advisory",
     description:
       "Practical guidance on trust accounting, AML compliance, and law firm financial management.",
     url: "/blog",

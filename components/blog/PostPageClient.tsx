@@ -150,7 +150,7 @@ export function PostPageClient({ post, related, children }: Props) {
           {/* Back link */}
           <Link
             href="/blog"
-            className="post-hero-fade inline-flex items-center gap-2 text-sm text-white/45
+            className="post-hero-fade inline-flex items-center gap-2 text-base text-white/45
                        hover:text-white/75 transition-colors duration-200 mb-8 group"
           >
             <span aria-hidden="true" className="group-hover:-translate-x-0.5 transition-transform duration-200">←</span>
@@ -175,7 +175,7 @@ export function PostPageClient({ post, related, children }: Props) {
           </h1>
 
           {/* Author + date */}
-          <div className="post-hero-fade flex items-center gap-4 mt-6 text-sm text-white/45">
+          <div className="post-hero-fade flex items-center gap-4 mt-6 text-base text-white/45">
             <span>{post.author}</span>
             <span aria-hidden="true" className="w-1 h-1 rounded-full bg-white/25" />
             <time dateTime={post.date}>{formatDate(post.date)}</time>
@@ -224,7 +224,7 @@ export function PostPageClient({ post, related, children }: Props) {
                   <p className="font-heading font-bold text-white mb-2" style={{ fontSize: "0.95rem", lineHeight: 1.2 }}>
                     Need expert guidance?
                   </p>
-                  <p className="text-xs text-white/55 leading-relaxed mb-5">
+                  <p className="text-sm text-white/55 leading-relaxed mb-5">
                     Speak to an Archer advisor about your firm's compliance and financial management.
                   </p>
                   <Button href="/contact" variant="ghost" size="sm" className="w-full justify-center">

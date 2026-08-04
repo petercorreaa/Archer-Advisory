@@ -5,53 +5,33 @@ import Link from "next/link";
 import { Container } from "@/components/Container";
 import { Button } from "@/components/Button";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { STATS } from "@/lib/data";
+import { STATS, PARTNERS } from "@/lib/data";
+import { SERVICES } from "@/lib/services";
 
 // ── Static data ────────────────────────────────────────────────────────────
 
-const HEADLINE = ["Precise accounting.", "Complete compliance.", "Built for law firms."];
+const HEADLINE = ["Precise accounting.", "Streamlined compliance.", "Built for law firms."];
 
-const SERVICES = [
+const WHY_POINTS = [
   {
-    n: "01",
-    title: "Trust Accounting & Reconciliation",
-    body: "Daily three-way reconciliations, IOLTA compliance, matter-level reporting, and audit-ready ledgers — keeping your firm perpetually examination-ready.",
+    label: "Proactive trust account monitoring",
+    body: "Monthly reconciliations catch what annual reviews miss - if a trust account runs short or over, you hear it from us immediately, not from a surprise at year-end.",
   },
   {
-    n: "02",
-    title: "Legal Billing & Matter Management",
-    body: "Timekeeping oversight, billing rate strategy, LEDES e-billing, and collections workflow integrated seamlessly across your practice management stack.",
+    label: "Law-firm-only focus",
+    body: "We don't serve restaurants, retailers, or startups. Our entire practice is built around the economics and ethics of legal service delivery.",
   },
   {
-    n: "03",
-    title: "Data Analytics & Reporting",
-    body: "Custom KPIs, profitability analysis by matter and practice group, utilization dashboards, and partner compensation modeling built for the boardroom.",
-  },
-  {
-    n: "04",
-    title: "Workflow Automation",
-    body: "Integration-led automation connecting practice management, accounting, and compliance systems — eliminating manual handoffs and reducing exposure to human error.",
+    label: "Integrated compliance",
+    body: "Financial reporting and regulatory advisory delivered as a single, coordinated service, never siloed, never duplicated.",
   },
 ];
 
-
-const PARTNERS = [
-  "Clio",
-  "QuickBooks Online",
-  "Xero",
-  "Cosmolex",
-  "NetSuite",
-  "Sage Intacct",
-  "LawPay",
-  "MyCase",
-  "PracticePanther",
-  "Smokeball",
-];
 
 const DIFF_PILLARS = [
   [
-    "IOLTA & Trust Account Ethics",
-    "Three-way reconciliation, fiduciary rule compliance, and bar association audit preparation.",
+    "Law Society & Trust Account Ethics",
+    "Three-way reconciliation, fiduciary rule compliance, and Law Society audit preparation.",
   ],
   [
     "AML & Know-Your-Client",
@@ -67,27 +47,25 @@ const DIFF_PILLARS = [
   ],
 ];
 
+// TODO: awaiting 3+ client testimonials — replace placeholder slots below
 const TESTIMONIALS = [
   {
-    quote:
-      "Archer transformed our trust accounting from a liability into a competitive advantage. Their advisors understand law firm operations at a level I've never seen from an accounting firm.",
-    name: "Margaret D. Holloway",
-    title: "Managing Partner",
-    firm: "Holloway & Vance LLP",
+    quote: "[Client testimonial pending]",
+    name: "[Client Name]",
+    title: "[Title]",
+    firm: "[Firm Name]",
   },
   {
-    quote:
-      "We were flagged during a bar association review of our IOLTA accounts. Archer rebuilt our entire reconciliation process in thirty days. We've had zero findings since.",
-    name: "Robert J. Castellano",
-    title: "Founding Partner",
-    firm: "Castellano Bennett PC",
+    quote: "[Client testimonial pending]",
+    name: "[Client Name]",
+    title: "[Title]",
+    firm: "[Firm Name]",
   },
   {
-    quote:
-      "The combination of accounting depth and compliance fluency is genuinely rare. Archer doesn't just prepare our financials — they advise us on the decisions behind them.",
-    name: "Evelyn S. Park",
-    title: "Chief Operating Officer",
-    firm: "Meridian Law Group",
+    quote: "[Client testimonial pending]",
+    name: "[Client Name]",
+    title: "[Title]",
+    firm: "[Firm Name]",
   },
 ];
 
@@ -148,6 +126,24 @@ export function HomePage() {
           );
         });
 
+        // Why Archer — numbered points reveal one at a time, not simultaneously
+        gsap.fromTo(
+          ".js-why-point",
+          { y: 28, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            stagger: 0.22,
+            duration: 0.7,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ".js-why-points",
+              start: "top 78%",
+              toggleActions: "play none none none",
+            },
+          }
+        );
+
         // Differentiator interior lines stagger when diff section comes into view
         gsap.fromTo(
           ".js-diff-line",
@@ -186,6 +182,7 @@ export function HomePage() {
 
         // Stats count-up — each counter fires independently when in view
         STATS.forEach((stat, i) => {
+          if (stat.placeholder) return; // "[NUMBER]" stays static until real figures land
           const el = rootRef.current?.querySelectorAll(".js-stat-value")[i] as HTMLElement | null;
           if (!el) return;
           const proxy = { val: 0 };
@@ -227,12 +224,12 @@ export function HomePage() {
       // ── Reduced-motion: show everything at final state immediately ─
       mm.add("(prefers-reduced-motion: reduce)", () => {
         gsap.set(
-          ".hero-word, .hero-fade, .js-reveal, .js-why-archer, .js-diff-line, .js-service-card, .js-testimonial-card",
+          ".hero-word, .hero-fade, .js-reveal, .js-why-archer, .js-why-point, .js-diff-line, .js-service-card, .js-testimonial-card",
           { opacity: 1, y: 0, x: 0, scale: 1 }
         );
         STATS.forEach((stat, i) => {
           const el = rootRef.current?.querySelectorAll(".js-stat-value")[i] as HTMLElement | null;
-          if (el) el.textContent = stat.end + stat.suffix;
+          if (el) el.textContent = stat.placeholder ? "[NUMBER]" : stat.end + stat.suffix;
         });
       });
 
@@ -289,7 +286,7 @@ export function HomePage() {
           <div className="max-w-5xl">
             {/* Eyebrow */}
             <p className="hero-fade font-heading text-[11px] font-semibold uppercase tracking-[0.22em] text-white/45 mb-9">
-              Archer Advisory — Law Firm Financial Services
+              Archer Advisory - Law Firm Financial Services
             </p>
 
             {/* Headline — each word is individually animated */}
@@ -314,8 +311,8 @@ export function HomePage() {
 
             {/* Subhead */}
             <p className="hero-fade max-w-2xl text-lg lg:text-xl text-white/60 leading-relaxed mb-11">
-              Archer Advisory serves as your firm's financial and compliance backbone — from IOLTA
-              trust accounting to AML advisory — so your attorneys can focus entirely on the law.
+              Archer Advisory serves as your firm's financial and compliance backbone, from Law
+              Society compliance to AML advisory, so your lawyers can focus entirely on the law.
             </p>
 
             {/* CTAs */}
@@ -339,21 +336,6 @@ export function HomePage() {
             </div>
           </div>
         </Container>
-
-        {/* Scroll nudge */}
-        <div
-          aria-hidden="true"
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2.5 opacity-35"
-        >
-          <span className="font-heading text-[10px] uppercase tracking-[0.2em] text-white">
-            Scroll
-          </span>
-          {/* Mouse icon */}
-          <svg width="18" height="28" viewBox="0 0 18 28" fill="none">
-            <rect x="1" y="1" width="16" height="26" rx="8" stroke="white" strokeOpacity="0.5" />
-            <rect x="8" y="5" width="2" height="5" rx="1" fill="white" className="animate-bounce" />
-          </svg>
-        </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
@@ -367,41 +349,40 @@ export function HomePage() {
       {/* 2. VALUE PROPOSITION */}
       <section className="js-why-archer sticky top-[112px] z-[1] min-h-screen flex flex-col justify-center bg-white py-28 lg:py-36">
         <Container>
-          <div className="max-w-3xl mx-auto text-center mb-20">
-            <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-orange mb-7">
-              Why Archer Advisory
-            </p>
-            <h2 className="text-ink" style={{ lineHeight: 1.06 }}>
-              The standard for financial integrity in legal practice.
-            </h2>
-            <p className="mt-7 text-lg text-ink/60 leading-relaxed max-w-xl mx-auto">
-              Law firms operate in one of the most compliance-dense environments in professional
-              services. We built our practice around that reality — combining accounting depth with
-              regulatory fluency so nothing falls through the cracks.
-            </p>
-          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-start">
+            {/* Left — intro, left-aligned */}
+            <div className="max-w-xl text-left">
+              <p className="font-heading text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-orange mb-7">
+                Why Archer Advisory
+              </p>
+              <h2 className="text-ink" style={{ lineHeight: 1.06 }}>
+                The standard for financial integrity in legal practice.
+              </h2>
+              <p className="mt-7 text-lg text-ink/60 leading-relaxed">
+                Law firms operate in one of the most compliance-dense environments in professional
+                services. We built our practice around that reality, combining accounting depth with
+                regulatory fluency so nothing falls through the cracks.
+              </p>
+            </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-ink/8 rounded-xl overflow-hidden border border-ink/8">
-            {[
-              {
-                label: "Fiduciary-grade rigor",
-                body: "Every engagement is held to the same standard we'd apply if we were your managing partner — not just your accountant.",
-              },
-              {
-                label: "Law-firm-only focus",
-                body: "We don't serve restaurants, retailers, or startups. Our entire practice is built around the economics and ethics of legal service delivery.",
-              },
-              {
-                label: "Integrated compliance",
-                body: "Financial reporting and regulatory advisory delivered as a single, coordinated service — never siloed, never duplicated.",
-              },
-            ].map(({ label, body }) => (
-              <div key={label} className="bg-white p-8 lg:p-10">
-                <div className="w-8 h-px bg-brand-orange mb-6" aria-hidden="true" />
-                <p className="font-heading font-semibold text-base text-ink mb-3">{label}</p>
-                <p className="text-sm text-ink/55 leading-relaxed">{body}</p>
-              </div>
-            ))}
+            {/* Right — numbered points, staggered reveal on scroll */}
+            <div className="js-why-points space-y-10 lg:pt-2">
+              {WHY_POINTS.map(({ label, body }, i) => (
+                <div key={label} className="js-why-point flex gap-6">
+                  <span
+                    aria-hidden="true"
+                    className="font-heading font-bold text-brand-orange/35 shrink-0 w-9"
+                    style={{ fontSize: "1.5rem", lineHeight: 1.2 }}
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <p className="font-heading font-semibold text-base text-ink mb-2">{label}</p>
+                    <p className="text-base text-ink/55 leading-relaxed">{body}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </Container>
       </section>
@@ -439,13 +420,13 @@ export function HomePage() {
                   Compliance beyond accounting.
                 </h2>
                 <p className="js-diff-line text-base text-white/68 leading-relaxed mb-5">
-                  Most accounting firms stop at the numbers. Archer goes further — advising
-                  your firm on conflict checks, AML compliance programs, trust account ethics,
-                  and the regulatory decisions that expose firms to professional liability.
+                  Archer leads your Law Society regulatory response, from audit defense to
+                  catching trust account shortages early enough to meet the 48-hour reporting
+                  requirement, before they become a bigger problem.
                 </p>
                 <p className="js-diff-line text-base text-white/68 leading-relaxed mb-10">
-                  We are not your typical accountants. We are your firm's compliance counsel,
-                  financial steward, and risk-management partner — rolled into one.
+                  We also advise on conflict checks, AML compliance, and the financial and
+                  ethical calls that come with running a compliant practice.
                 </p>
                 <Link
                   href="/services"
@@ -484,7 +465,7 @@ export function HomePage() {
                         <p className="font-heading font-semibold text-sm text-white mb-1">
                           {title}
                         </p>
-                        <p className="text-xs text-white/52 leading-relaxed">{desc}</p>
+                        <p className="text-sm text-white/52 leading-relaxed">{desc}</p>
                       </div>
                     </li>
                   ))}
@@ -513,38 +494,33 @@ export function HomePage() {
             </div>
             <Link
               href="/services"
-              className="font-heading font-semibold text-sm text-ink/45 hover:text-ink
-                         transition-colors duration-200 whitespace-nowrap"
+              className="inline-flex items-center gap-2.5 font-heading font-semibold text-base
+                         text-white bg-brand-orange rounded-full px-7 py-3.5 whitespace-nowrap
+                         shadow-[0_4px_20px_rgba(207,67,43,0.28)]
+                         hover:bg-brand-orange/90 hover:shadow-[0_6px_28px_rgba(207,67,43,0.38)]
+                         transition-all duration-250 ease-brand"
             >
-              View all services →
+              View all services <span aria-hidden="true">→</span>
             </Link>
           </div>
 
           <div className="js-services-grid grid grid-cols-1 md:grid-cols-2 gap-5">
             {SERVICES.map((svc) => (
               <Link
-                key={svc.title}
-                href="/services"
+                key={svc.slug}
+                href={`/services/${svc.slug}`}
                 className="js-service-card group block border border-ink/[0.08] rounded-xl p-9
                            shadow-[0_4px_24px_rgba(26,26,26,0.07)]
                            hover:border-brand-orange/25 hover:shadow-[0_6px_32px_rgba(207,67,43,0.09)]
                            transition-all duration-300 ease-brand"
               >
-                <div className="flex items-center justify-between mb-7">
-                  <span className="font-heading text-xs font-semibold text-ink/25">{svc.n}</span>
-                  <span
-                    aria-hidden="true"
-                    className="block h-px w-8 bg-ink/15 transition-all duration-300 ease-brand
-                               group-hover:w-14 group-hover:bg-brand-orange/40"
-                  />
-                </div>
                 <h3
                   className="font-heading font-semibold text-ink mb-4 leading-snug"
                   style={{ fontSize: "clamp(1.1rem, 2vw, 1.3rem)" }}
                 >
                   {svc.title}
                 </h3>
-                <p className="text-sm text-ink/55 leading-relaxed mb-7">{svc.body}</p>
+                <p className="text-base text-ink/55 leading-relaxed mb-7">{svc.teaser}</p>
                 <span
                   className="inline-flex items-center gap-1.5 font-heading font-semibold text-sm
                              text-brand-orange opacity-0 translate-y-1
@@ -565,8 +541,9 @@ export function HomePage() {
       ══════════════════════════════════════════════════════════════════ */}
       <section className="js-reveal py-28 lg:py-36 bg-ink">
         <Container>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-            {STATS.map(({ end, suffix, label }) => (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-12 lg:gap-8">
+            {/* TODO: awaiting real figures from client — "[NUMBER]" stats below */}
+            {STATS.map(({ end, suffix, label, placeholder }) => (
               <div key={label} className="text-center lg:text-left">
                 <p
                   className="js-stat-value font-heading font-bold text-white"
@@ -575,12 +552,12 @@ export function HomePage() {
                     lineHeight: 1,
                     letterSpacing: "-0.02em",
                   }}
-                  aria-label={`${end}${suffix} ${label}`}
+                  aria-label={placeholder ? `[NUMBER] ${label}` : `${end}${suffix} ${label}`}
                 >
-                  {/* Initial placeholder shown before GSAP fires */}
-                  0{suffix}
+                  {/* Initial value shown before GSAP fires (or permanently, if placeholder) */}
+                  {placeholder ? "[NUMBER]" : `0${suffix}`}
                 </p>
-                <p className="mt-3 text-sm text-white/45 font-body leading-snug">{label}</p>
+                <p className="mt-3 text-base text-white/45 font-body leading-snug">{label}</p>
               </div>
             ))}
           </div>
@@ -594,27 +571,39 @@ export function HomePage() {
       ══════════════════════════════════════════════════════════════════ */}
       <section className="py-16 bg-white border-t border-b border-ink/[0.07]">
         <Container>
-          <p className="text-center font-heading text-[10px] font-semibold uppercase tracking-[0.22em] text-ink/30 mb-10">
+          <p className="text-center font-heading text-[10px] font-semibold uppercase tracking-[0.22em] text-ink/30 mb-5">
             Trusted integrations
           </p>
+          {/* TODO: confirm exact Clio partner tier with client */}
+          <div className="flex justify-center mb-10">
+            <span
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
+                         border border-brand-orange/25 bg-brand-orange/5
+                         font-heading text-xs font-semibold text-brand-orange"
+            >
+              Clio Partner
+            </span>
+          </div>
         </Container>
 
         {/* Visually hidden accessible list */}
         <ul className="sr-only" aria-label="Integration partners">
           {PARTNERS.map((p) => (
-            <li key={p}>{p}</li>
+            <li key={p.name}>{p.name}</li>
           ))}
         </ul>
 
         {/* Visual marquee — aria-hidden so screen readers use the list above */}
         <div className="overflow-hidden" aria-hidden="true">
-          <div className="marquee-track flex items-center gap-16 w-max px-8">
+          <div className="marquee-track flex items-center gap-24 w-max px-8">
             {[...PARTNERS, ...PARTNERS].map((partner, i) => (
-              <span
-                key={i}
-                className="font-heading font-semibold text-sm text-ink/30 whitespace-nowrap shrink-0"
-              >
-                {partner}
+              <span key={i} className="shrink-0 flex items-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={partner.logo}
+                  alt={partner.name}
+                  className="h-12 w-auto max-w-[190px] object-contain"
+                />
               </span>
             ))}
           </div>
@@ -636,9 +625,9 @@ export function HomePage() {
           </div>
 
           <div className="js-testimonials-grid grid grid-cols-1 md:grid-cols-3 gap-5">
-            {TESTIMONIALS.map((t) => (
+            {TESTIMONIALS.map((t, i) => (
               <figure
-                key={t.name}
+                key={i}
                 className="js-testimonial-card bg-white rounded-xl p-9 flex flex-col border border-ink/[0.08]"
                 style={{ boxShadow: "0 4px 24px rgba(26,26,26,0.07)" }}
               >
@@ -658,13 +647,13 @@ export function HomePage() {
                   />
                 </svg>
 
-                <blockquote className="text-sm text-ink/72 leading-relaxed flex-1 mb-8">
+                <blockquote className="text-base text-ink/72 leading-relaxed flex-1 mb-8">
                   &ldquo;{t.quote}&rdquo;
                 </blockquote>
 
                 <figcaption className="border-t border-ink/[0.07] pt-5">
                   <p className="font-heading font-semibold text-sm text-ink">{t.name}</p>
-                  <p className="text-xs text-ink/40 mt-0.5">
+                  <p className="text-sm text-ink/40 mt-0.5">
                     {t.title}, {t.firm}
                   </p>
                 </figcaption>

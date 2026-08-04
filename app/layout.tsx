@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Libre_Franklin, Nunito } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { Preloader } from "@/components/Preloader";
 import { Header } from "@/components/Header";
 import { CTABanner } from "@/components/CTABanner";
 import { Footer } from "@/components/Footer";
@@ -23,26 +24,26 @@ const nunito = Nunito({
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://archeradvisory.com";
 const SITE_NAME = "Archer Advisory";
 const DEFAULT_DESCRIPTION =
-  "Trust accounting, AML compliance, legal billing, and financial management advisory — built exclusively for law firms.";
+  "Trust accounting, AML compliance, legal billing, and financial management advisory, built exclusively for law firms.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    template: `%s — ${SITE_NAME}`,
-    default: `${SITE_NAME} — Legal Accounting & Compliance for Law Firms`,
+    template: `%s - ${SITE_NAME}`,
+    default: `${SITE_NAME} - Legal Accounting & Compliance for Law Firms`,
   },
   description: DEFAULT_DESCRIPTION,
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     locale: "en_US",
-    title: `${SITE_NAME} — Legal Accounting & Compliance for Law Firms`,
+    title: `${SITE_NAME} - Legal Accounting & Compliance for Law Firms`,
     description: DEFAULT_DESCRIPTION,
     url: SITE_URL,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} — Legal Accounting & Compliance for Law Firms`,
+    title: `${SITE_NAME} - Legal Accounting & Compliance for Law Firms`,
     description: DEFAULT_DESCRIPTION,
   },
   robots: {
@@ -65,6 +66,7 @@ export default function RootLayout({
         <meta name="theme-color" content="#090914" />
       </head>
       <body className="min-h-full flex flex-col font-body">
+        <Preloader />
         <SmoothScrollProvider>
           <Header />
           {/*

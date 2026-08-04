@@ -6,9 +6,9 @@ export const metadata: Metadata = {
   description:
     "Answers to common questions about trust accounting, AML compliance, conflict checks, law society reconciliation, and working with Archer Advisory.",
   openGraph: {
-    title: "FAQ — Archer Advisory",
+    title: "FAQ - Archer Advisory",
     description:
-      "Common questions about trust accounting, AML compliance, conflict checks, and law society reconciliation — answered honestly.",
+      "Common questions about trust accounting, AML compliance, conflict checks, and law society reconciliation, answered honestly.",
     url: "/faq",
   },
 };

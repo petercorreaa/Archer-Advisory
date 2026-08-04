@@ -18,10 +18,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPostBySlug(slug);
   if (!post) return {};
   return {
-    title: post.title,  // layout template appends " — Archer Advisory"
+    title: post.title,  // layout template appends " - Archer Advisory"
     description: post.excerpt,
     openGraph: {
-      title: `${post.title} — Archer Advisory`,
+      title: `${post.title} - Archer Advisory`,
       description: post.excerpt,
       url: `/blog/${slug}`,
       type: "article",

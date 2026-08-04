@@ -193,7 +193,7 @@ export function BlogPage({ posts }: Props) {
 
           {/* Empty state */}
           {visible.length === 0 && (
-            <p className="text-center text-ink/35 py-20 text-sm font-body">
+            <p className="text-center text-ink/35 py-20 text-base font-body">
               No posts in this category yet.
             </p>
           )}

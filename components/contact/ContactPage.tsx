@@ -1,34 +1,48 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { InlineWidget } from "react-calendly";
+import { InlineWidget, useCalendlyEventListener } from "react-calendly";
 import { Container } from "@/components/Container";
 import { Button } from "@/components/Button";
-import { gsap } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { resizeScroll } from "@/lib/scroll";
 
 // Set NEXT_PUBLIC_CALENDLY_URL in .env.local — see .env.example
 const CALENDLY_URL =
   process.env.NEXT_PUBLIC_CALENDLY_URL ??
-  "https://calendly.com/archer-advisory/consultation";
+  "https://calendly.com/kanwar-cheema-archeradvisory";
+
+// Safe floor for the embed height — comfortably fits Calendly's full
+// calendar + time-slot view, not just its shorter initial event-list view.
+const MIN_CALENDLY_HEIGHT = 1000;
 
 // ── Contact detail cards ──────────────────────────────────────────────────
 
+const EMAILS = [
+  "mathias.dos@archeradvisory.ca",
+  "kanwar.cheema@archeradvisory.ca",
+  "jessica.graham@archeradvisory.ca",
+];
+
+const MAIL_ICON = (
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="2" y="4" width="16" height="13" rx="2" />
+    <path d="M2 7l8 5.5L18 7" />
+  </svg>
+);
+
+// Row 1 — one box per email address. Row 2 — phone, office, response time.
 const DETAILS = [
-  {
+  ...EMAILS.map((email) => ({
     label: "Email",
-    value: "hello@archeradvisory.com",
-    href: "mailto:hello@archeradvisory.com",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="2" y="4" width="16" height="13" rx="2" />
-        <path d="M2 7l8 5.5L18 7" />
-      </svg>
-    ),
-  },
+    value: email,
+    href: `mailto:${email}`,
+    icon: MAIL_ICON,
+  })),
   {
     label: "Phone",
-    value: "+1 (555) 000-0000",
-    href: "tel:+15550000000",
+    value: "(289) 536-4669",
+    href: "tel:+12895364669",
     icon: (
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M3 4a1 1 0 011-1h2.5a1 1 0 011 1l.8 3.2a1 1 0 01-.27 1L7 9.5a11 11 0 005.5 5.5l1.3-1.03a1 1 0 011-.27L18 14.5a1 1 0 011 1V18a1 1 0 01-1 1C8 19 1 12 1 4a1 1 0 011-1h1z" />
@@ -37,7 +51,7 @@ const DETAILS = [
   },
   {
     label: "Office",
-    value: "New York, NY",
+    value: "Ontario, Canada",
     href: null,
     icon: (
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -48,7 +62,9 @@ const DETAILS = [
   },
   {
     label: "Response time",
-    value: "Within one business day",
+    // Matches the availability claim established on the Services page
+    // ("fast response times during the workweek, typically within an hour").
+    value: "Typically within an hour, during business hours",
     href: null,
     icon: (
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -74,28 +90,49 @@ const EMPTY_FORM: FormState = { name: "", email: "", firm: "", message: "" };
 
 export function ContactPage() {
   const rootRef  = useRef<HTMLDivElement>(null);
+  const calendlyWrapRef = useRef<HTMLDivElement>(null);
   const [form, setForm]         = useState<FormState>(EMPTY_FORM);
   const [submitted, setSubmitted] = useState(false);
-  const [sending, setSending]     = useState(false);
+  // Floor tall enough for Calendly's full calendar + time-slot layout, not
+  // just its shorter initial event-list view — see resize handler below.
+  const [calendlyHeight, setCalendlyHeight] = useState(MIN_CALENDLY_HEIGHT);
+  // A cross-origin iframe swallows every event that occurs over it —
+  // including wheel — before the parent page ever sees it; there's no way
+  // to selectively let clicks through but not scroll on a live iframe. A
+  // transparent overlay in front of it is the only reliable fix: it blocks
+  // all input (so wheel just scrolls the page like normal, nothing reaches
+  // the iframe to scroll internally) until clicked, at which point it
+  // removes itself so the widget becomes normally clickable underneath.
+  const [calendlyActivated, setCalendlyActivated] = useState(false);
+
+  // Calendly reports its content height via postMessage on every internal
+  // navigation (event list → calendar → time slots → confirmation form),
+  // and each of those views needs a different amount of room. Only ever
+  // grow to fit — never shrink — otherwise the container gets sized for an
+  // earlier, shorter view and Calendly compresses its own layout to fit,
+  // which is what made the widget compact itself and become unusable.
+  useCalendlyEventListener({
+    onPageHeightResize: (e) => {
+      const height = parseInt(e.data.payload.height, 10);
+      if (!Number.isNaN(height)) {
+        setCalendlyHeight((prev) => Math.max(prev, height));
+      }
+    },
+  });
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setSending(true);
-    // TODO: Wire to an API route or form service.
-    // Example using an internal API route:
-    //   await fetch("/api/contact", {
-    //     method: "POST",
-    //     headers: { "Content-Type": "application/json" },
-    //     body: JSON.stringify(form),
-    //   });
-    // Example using Resend: https://resend.com/docs/send-with-nextjs
-    // Example using Formspree: await fetch("https://formspree.io/f/<form-id>", ...)
-    await new Promise((r) => setTimeout(r, 800)); // simulate latency
-    setSending(false);
+    const subject = encodeURIComponent(
+      `New enquiry from ${form.name}${form.firm ? ` (${form.firm})` : ""}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\nFirm: ${form.firm || "-"}\n\nMessage:\n${form.message}`
+    );
+    window.location.href = `mailto:${EMAILS.join(",")}?subject=${subject}&body=${body}`;
     setSubmitted(true);
     setForm(EMPTY_FORM);
   }
@@ -197,6 +234,26 @@ export function ContactPage() {
     return () => ctx.revert();
   }, []);
 
+  // Calendly's InlineWidget mounts its iframe asynchronously (it injects and
+  // waits on an external <script>), so the widget's real height only appears
+  // well after Lenis/ScrollTrigger have already measured the page on mount.
+  // Everything below the widget then has stale scroll bounds, which reads as
+  // a jump/stutter once you scroll past it. Watch the wrapper for size
+  // changes — covers the initial async mount and any later Calendly view
+  // change (e.g. month view → confirmation screen) — and re-sync both.
+  useEffect(() => {
+    const el = calendlyWrapRef.current;
+    if (!el) return;
+
+    const observer = new ResizeObserver(() => {
+      resizeScroll();
+      ScrollTrigger.refresh();
+    });
+    observer.observe(el);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div ref={rootRef}>
 
@@ -264,11 +321,11 @@ export function ContactPage() {
       <section className="bg-white py-16 lg:py-20 border-b border-ink/6">
         <Container>
           <div
-            className="js-details-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+            className="js-details-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
           >
             {DETAILS.map((d) => (
               <div
-                key={d.label}
+                key={d.value}
                 className="js-detail-card flex items-start gap-4 p-5 rounded-xl border border-ink/8
                            bg-ink/[0.015] hover:border-ink/15 transition-colors duration-200"
               >
@@ -280,7 +337,7 @@ export function ContactPage() {
                   {d.href ? (
                     <a
                       href={d.href}
-                      className="text-sm font-body text-ink/75 hover:text-brand-orange
+                      className="text-base font-body text-ink/75 hover:text-brand-orange
                                  transition-colors duration-150 break-all
                                  focus-visible:outline-none focus-visible:ring-2
                                  focus-visible:ring-brand-orange/40 rounded-sm"
@@ -288,7 +345,7 @@ export function ContactPage() {
                       {d.value}
                     </a>
                   ) : (
-                    <p className="text-sm font-body text-ink/75">{d.value}</p>
+                    <p className="text-base font-body text-ink/75">{d.value}</p>
                   )}
                 </div>
               </div>
@@ -319,19 +376,20 @@ export function ContactPage() {
             </h2>
             <p className="mt-3 text-base text-ink/50 leading-relaxed max-w-md">
               Choose a time that works for you. The first conversation is always a no-obligation
-              discovery call — typically 30 minutes.
+              discovery call, typically 30 minutes.
             </p>
           </div>
 
           {/* Calendly widget */}
           {/* Set NEXT_PUBLIC_CALENDLY_URL in .env.local to your Calendly scheduling link */}
           <div
-            className="js-calendly-wrap rounded-2xl overflow-hidden border border-ink/8
+            ref={calendlyWrapRef}
+            className="js-calendly-wrap relative rounded-2xl overflow-hidden border border-ink/8
                        shadow-[0_8px_40px_rgba(0,0,0,0.06)]"
           >
             <InlineWidget
               url={CALENDLY_URL}
-              styles={{ minWidth: "320px", height: "700px" }}
+              styles={{ minWidth: "320px", height: `${calendlyHeight}px` }}
               pageSettings={{
                 backgroundColor: "ffffff",
                 primaryColor:    "CF432B",
@@ -340,6 +398,21 @@ export function ContactPage() {
                 hideEventTypeDetails:   false,
               }}
             />
+            {/*
+              Transparent scroll-blocking overlay. Sits directly in front of
+              the iframe so wheel events hit this (plain page) element instead
+              of the iframe — they just scroll the page normally, nothing to
+              handle. A click removes the overlay, exposing the widget as
+              normally interactive underneath to actually pick a date/time.
+            */}
+            {!calendlyActivated && (
+              <button
+                type="button"
+                onClick={() => setCalendlyActivated(true)}
+                aria-label="Activate scheduling calendar"
+                className="absolute inset-0 w-full h-full cursor-pointer bg-transparent"
+              />
+            )}
           </div>
 
         </Container>
@@ -368,7 +441,7 @@ export function ContactPage() {
               </h2>
               <p className="text-base text-ink/58 leading-relaxed mb-8 max-w-sm">
                 Describe your situation and we'll respond with a clear picture of how Archer can
-                help — no pitch deck, no obligations.
+                help - no pitch deck, no obligations.
               </p>
 
               {/* Confidentiality note */}
@@ -389,7 +462,7 @@ export function ContactPage() {
                   <path d="M6 8V6a3 3 0 016 0v2" />
                   <circle cx="9" cy="12" r="1" />
                 </svg>
-                <p className="text-xs text-ink/50 leading-relaxed">
+                <p className="text-sm text-ink/50 leading-relaxed">
                   All enquiries are treated as strictly confidential. Information you share is used
                   only to respond to your enquiry.
                 </p>
@@ -423,8 +496,8 @@ export function ContactPage() {
                   <h3 className="font-heading font-bold text-ink mb-2" style={{ fontSize: "1.15rem" }}>
                     Message received
                   </h3>
-                  <p className="text-sm text-ink/55 leading-relaxed mb-7">
-                    Thank you — we'll review your message and respond within one business day.
+                  <p className="text-base text-ink/55 leading-relaxed mb-7">
+                    Thank you - we'll review your message and respond within one business day.
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
@@ -467,7 +540,7 @@ export function ContactPage() {
                         onChange={handleChange}
                         placeholder="Jane Smith"
                         className="w-full h-11 px-4 rounded-lg border border-ink/15 bg-ink/[0.02]
-                                   text-sm text-ink font-body placeholder:text-ink/25
+                                   text-base text-ink font-body placeholder:text-ink/25
                                    focus:outline-none focus:border-brand-orange/50
                                    focus:ring-2 focus:ring-brand-orange/15
                                    transition-colors duration-150"
@@ -491,7 +564,7 @@ export function ContactPage() {
                         onChange={handleChange}
                         placeholder="jane@smithlaw.com"
                         className="w-full h-11 px-4 rounded-lg border border-ink/15 bg-ink/[0.02]
-                                   text-sm text-ink font-body placeholder:text-ink/25
+                                   text-base text-ink font-body placeholder:text-ink/25
                                    focus:outline-none focus:border-brand-orange/50
                                    focus:ring-2 focus:ring-brand-orange/15
                                    transition-colors duration-150"
@@ -517,7 +590,7 @@ export function ContactPage() {
                       onChange={handleChange}
                       placeholder="Smith & Associates LLP"
                       className="w-full h-11 px-4 rounded-lg border border-ink/15 bg-ink/[0.02]
-                                 text-sm text-ink font-body placeholder:text-ink/25
+                                 text-base text-ink font-body placeholder:text-ink/25
                                  focus:outline-none focus:border-brand-orange/50
                                  focus:ring-2 focus:ring-brand-orange/15
                                  transition-colors duration-150"
@@ -542,7 +615,7 @@ export function ContactPage() {
                       onChange={handleChange}
                       placeholder="Tell us about your firm and what you're looking for help with…"
                       className="w-full px-4 py-3 rounded-lg border border-ink/15 bg-ink/[0.02]
-                                 text-sm text-ink font-body placeholder:text-ink/25
+                                 text-base text-ink font-body placeholder:text-ink/25
                                  focus:outline-none focus:border-brand-orange/50
                                  focus:ring-2 focus:ring-brand-orange/15
                                  transition-colors duration-150 resize-y leading-relaxed"
@@ -551,16 +624,11 @@ export function ContactPage() {
 
                   {/* Submit */}
                   <div className="js-form-field pt-1 flex items-center justify-between gap-4">
-                    <p className="text-xs text-ink/30 leading-relaxed">
+                    <p className="text-sm text-ink/30 leading-relaxed">
                       <span aria-hidden="true" className="text-brand-orange">*</span> Required fields
                     </p>
-                    <Button
-                      type="submit"
-                      variant="primary"
-                      size="md"
-                      disabled={sending}
-                    >
-                      {sending ? "Sending…" : "Send message"}
+                    <Button type="submit" variant="primary" size="md">
+                      Send message
                     </Button>
                   </div>
 

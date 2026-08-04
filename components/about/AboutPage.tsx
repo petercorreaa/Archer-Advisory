@@ -13,55 +13,45 @@ const VALUES = [
   {
     n: "01",
     name: "Excellence",
-    body: "We do not accept close enough. Every reconciliation, every report, every advisory engagement is held to a standard we would not hesitate to defend before a regulator, a bar examiner, or a managing partner.",
+    body: "We do not accept close enough. Every reconciliation, every report, every advisory engagement is held to a standard we would not hesitate to defend before a regulator, an LSO examiner, or a managing partner.",
   },
   {
     n: "02",
     name: "Integrity",
-    body: "We advise with candor. If your trust account practices carry risk, we will tell you — plainly, and before a regulator does. Our interest is your firm's long-term health, not your short-term comfort.",
+    body: "We advise with candor. If your trust account practices carry risk, we will tell you, plainly, and before a regulator does. Our interest is your firm's long-term health, not your short-term comfort.",
   },
   {
     n: "03",
     name: "Partnership",
-    body: "We measure our success by yours. Our advisors are accessible, proactive, and invested in your firm's trajectory — not just its quarterly reports. We are colleagues, not vendors.",
+    body: "We measure our success by yours. Our advisors are accessible, proactive, and invested in your firm's trajectory, not just its quarterly reports. We are colleagues, not vendors.",
   },
 ];
 
-const MILESTONES = [
-  { year: "2008", event: "Founded in New York, serving boutique litigation practices" },
-  { year: "2013", event: "AML compliance advisory practice established" },
-  { year: "2017", event: "Expanded to 50-firm client roster across eight states" },
-  { year: "2024", event: "100+ law firm clients served nationwide" },
-];
-
+// TODO: awaiting team bios from client — role/bio below are placeholders
 const TEAM = [
   {
-    initials: "JW",
-    name: "James R. Whitmore",
-    role: "Managing Partner",
-    bio: "25 years advising law firm partners on trust accounting, IOLTA compliance, and strategic financial management.",
+    initials: "MD",
+    name: "Mathias Dos",
+    email: "mathias.dos@archeradvisory.ca",
+    role: "[Title]",
+    bio: "[Bio pending]",
     accent: "from-[#0a0a18] to-[#1a1a38]",
   },
   {
-    initials: "CM",
-    name: "Dr. Catherine L. Morrow",
-    role: "Director of Compliance",
-    bio: "Former state bar financial examiner with deep expertise in AML program design, KYC frameworks, and regulatory filings.",
+    initials: "KC",
+    name: "Kanwar Cheema",
+    email: "kanwar.cheema@archeradvisory.ca",
+    role: "[Title]",
+    bio: "[Bio pending]",
     accent: "from-[#0f0a1e] to-[#1e1028]",
   },
   {
-    initials: "MT",
-    name: "Marcus A. Tan",
-    role: "Director of Client Services",
-    bio: "Specialises in legal billing strategy, LEDES e-billing implementation, and practice management platform integration.",
+    initials: "JG",
+    name: "Jessica Graham",
+    email: "jessica.graham@archeradvisory.ca",
+    role: "[Title]",
+    bio: "[Bio pending]",
     accent: "from-[#0a1018] to-[#102030]",
-  },
-  {
-    initials: "SR",
-    name: "Sofia V. Reyes",
-    role: "Senior Advisor, Analytics",
-    bio: "Builds the financial models and dashboards that give law firm partners clarity on profitability, utilisation, and growth.",
-    accent: "from-[#120a10] to-[#241228]",
   },
 ];
 
@@ -123,41 +113,6 @@ export function AboutPage() {
           );
         });
 
-        // ── Story: decorative quote callout slides in from left ───────────
-        gsap.fromTo(
-          ".js-story-quote",
-          { x: -32, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            duration: 1,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: ".js-story-quote",
-              start: "top 82%",
-              toggleActions: "play none none none",
-            },
-          }
-        );
-
-        // ── Milestone strip — each item ticks in with stagger ─────────────
-        gsap.fromTo(
-          ".js-milestone",
-          { y: 20, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            stagger: 0.12,
-            duration: 0.6,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: ".js-milestones",
-              start: "top 84%",
-              toggleActions: "play none none none",
-            },
-          }
-        );
-
         // ── Value cards — lift + stagger, play-once ───────────────────────
         gsap.fromTo(
           ".js-value-card",
@@ -178,6 +133,7 @@ export function AboutPage() {
 
         // ── Stats count-up — same pattern as Home ─────────────────────────
         STATS.forEach((stat, i) => {
+          if (stat.placeholder) return; // "[NUMBER]" stays static until real figures land
           const el = rootRef.current?.querySelectorAll(".js-stat-value")[i] as HTMLElement | null;
           if (!el) return;
           const proxy = { val: 0 };
@@ -220,12 +176,12 @@ export function AboutPage() {
       // ── Reduced-motion: snap everything to final state ────────────────
       mm.add("(prefers-reduced-motion: reduce)", () => {
         gsap.set(
-          ".about-word, .about-fade, .js-reveal, .js-story-quote, .js-milestone, .js-value-card, .js-team-card",
+          ".about-word, .about-fade, .js-reveal, .js-value-card, .js-team-card",
           { opacity: 1, y: 0, x: 0 }
         );
         STATS.forEach((stat, i) => {
           const el = rootRef.current?.querySelectorAll(".js-stat-value")[i] as HTMLElement | null;
-          if (el) el.textContent = stat.end + stat.suffix;
+          if (el) el.textContent = stat.placeholder ? "[NUMBER]" : stat.end + stat.suffix;
         });
       });
     }, rootRef);
@@ -338,58 +294,17 @@ export function AboutPage() {
               <h2 className="text-ink" style={{ lineHeight: 1.06 }}>
                 Founded to serve one client: the law firm.
               </h2>
-              <div className="js-milestones mt-10 space-y-1">
-                {MILESTONES.map(({ year, event }) => (
-                  <div
-                    key={year}
-                    className="js-milestone flex items-start gap-5 py-4 border-t border-ink/8 first:border-t-0"
-                  >
-                    <span className="font-heading font-bold text-sm text-brand-orange shrink-0 pt-0.5 w-10">
-                      {year}
-                    </span>
-                    <span className="text-sm text-ink/55 leading-relaxed">
-                      {event}
-                    </span>
-                  </div>
-                ))}
-              </div>
             </div>
 
-            {/* Right — body copy + pull quote */}
+            {/* Right — body copy */}
             <div className="js-reveal space-y-6">
               <p className="text-base text-ink/70 leading-relaxed">
-                Archer Advisory was established by practitioners who had spent careers inside the
-                legal industry — not as lawyers, but as the financial and compliance professionals
-                working alongside them. We witnessed first-hand how traditional accounting firms
-                struggled to meet the specific, demanding requirements of legal practice: the ethics
-                of client trust accounts, the complexity of matter-level billing, and the heightened
-                scrutiny of bar associations and regulators.
-              </p>
-              <p className="text-base text-ink/70 leading-relaxed">
-                We founded Archer to close that gap. Our practice is built entirely around the law
-                firm — its billing rhythms, its compliance obligations, its fiduciary duties. We hold
-                ourselves to the same standard we demand of our clients: precision in every figure,
-                clarity in every report, and rigour in every decision.
-              </p>
-
-              {/* Pull quote */}
-              <figure
-                className="js-story-quote my-10 pl-7 border-l-2 border-brand-orange"
-              >
-                <blockquote className="font-heading font-semibold text-xl text-ink leading-snug" style={{ letterSpacing: "-0.01em" }}>
-                  &ldquo;We built Archer on a simple premise: law firms deserve the same calibre of
-                  financial counsel that their clients receive in the courtroom.&rdquo;
-                </blockquote>
-                <figcaption className="mt-4 text-sm text-ink/45 font-body">
-                  — James R. Whitmore, Managing Partner
-                </figcaption>
-              </figure>
-
-              <p className="text-base text-ink/70 leading-relaxed">
-                Today, Archer serves law firms across the country, from boutique practices to
-                regional powerhouses. Our measure of success is not the size of our client roster
-                but the depth of our client relationships — and the confidence our clients feel when
-                they walk into an audit, a bar review, or a partner meeting.
+                Founded in 2023 by an experienced team of legal accountants, Archer Advisory offers
+                specialized services to law firms across North America to fill a growing gap in the
+                legal accounting space. Far too often, law firms encounter accounting or bookkeeping
+                firms that simply don't understand the intricacies of trust accounting and law society
+                compliance or don't have the capacity to support such compliance. This often results
+                in a law firm being non-compliant and falling into bad graces with their law society.
               </p>
             </div>
           </div>
@@ -439,7 +354,7 @@ export function AboutPage() {
                 >
                   {v.name}
                 </h3>
-                <p className="text-sm text-ink/60 leading-relaxed flex-1">{v.body}</p>
+                <p className="text-base text-ink/60 leading-relaxed flex-1">{v.body}</p>
 
                 {/* Orange accent at the bottom */}
                 <div className="mt-8 w-8 h-0.5 bg-brand-orange" aria-hidden="true" />
@@ -455,8 +370,9 @@ export function AboutPage() {
       ══════════════════════════════════════════════════════════════════ */}
       <section className="js-reveal py-28 lg:py-36 bg-ink">
         <Container>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-            {STATS.map(({ end, suffix, label }) => (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-12 lg:gap-8">
+            {/* TODO: awaiting real figures from client — "[NUMBER]" stats below */}
+            {STATS.map(({ end, suffix, label, placeholder }) => (
               <div key={label} className="text-center lg:text-left">
                 <p
                   className="js-stat-value font-heading font-bold text-white"
@@ -465,11 +381,11 @@ export function AboutPage() {
                     lineHeight: 1,
                     letterSpacing: "-0.02em",
                   }}
-                  aria-label={`${end}${suffix} ${label}`}
+                  aria-label={placeholder ? `[NUMBER] ${label}` : `${end}${suffix} ${label}`}
                 >
-                  0{suffix}
+                  {placeholder ? "[NUMBER]" : `0${suffix}`}
                 </p>
-                <p className="mt-3 text-sm text-white/45 font-body leading-snug">{label}</p>
+                <p className="mt-3 text-base text-white/45 font-body leading-snug">{label}</p>
               </div>
             ))}
           </div>
@@ -478,7 +394,7 @@ export function AboutPage() {
 
       {/* ═══════════════════════════════════════════════════════════════
           5. TEAM
-          White section, 4-up grid of placeholder member cards.
+          White section, 3-up grid of team member cards.
       ══════════════════════════════════════════════════════════════════ */}
       <section className="py-28 lg:py-36 bg-white">
         <Container>
@@ -491,13 +407,13 @@ export function AboutPage() {
                 The people behind Archer.
               </h2>
             </div>
-            <p className="text-sm text-ink/45 max-w-xs leading-relaxed">
+            <p className="text-base text-ink/45 max-w-xs leading-relaxed">
               Senior practitioners, every one. At Archer, client relationships are managed by
-              the advisors who signed the engagement — not delegated to juniors.
+              the advisors who signed the engagement, not delegated to juniors.
             </p>
           </div>
 
-          <div className="js-team-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="js-team-grid grid grid-cols-1 sm:grid-cols-3 gap-6">
             {TEAM.map((member) => (
               <div key={member.name} className="js-team-card group">
                 {/* Photo placeholder */}
@@ -544,7 +460,13 @@ export function AboutPage() {
                 <p className="font-heading text-xs font-semibold uppercase tracking-wider text-brand-orange mb-3">
                   {member.role}
                 </p>
-                <p className="text-sm text-ink/55 leading-relaxed">{member.bio}</p>
+                <a
+                  href={`mailto:${member.email}`}
+                  className="block text-sm text-ink/55 hover:text-brand-orange transition-colors duration-150 mb-3"
+                >
+                  {member.email}
+                </a>
+                <p className="text-base text-ink/55 leading-relaxed">{member.bio}</p>
               </div>
             ))}
           </div>

@@ -100,13 +100,13 @@ export function Header() {
           </Link>
 
           {/* Desktop nav */}
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-7">
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-8">
             {NAV.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
                 className={cn(
-                  "font-body text-sm font-semibold tracking-wide transition-colors duration-200",
+                  "font-body text-lg font-semibold tracking-wide transition-colors duration-200",
                   "focus-visible:outline-none focus-visible:ring-2",
                   "focus-visible:ring-brand-orange/50 focus-visible:ring-offset-2 rounded-sm",
                   pathname === href
@@ -121,7 +121,7 @@ export function Header() {
 
           {/* CTA + hamburger */}
           <div className="flex items-center gap-3 shrink-0">
-            <Button href="/contact" size="sm" className="hidden lg:inline-flex">
+            <Button href="/contact" size="lg" className="hidden lg:inline-flex">
               Book a consultation
             </Button>
 
@@ -218,7 +218,7 @@ export function Header() {
         </div>
 
         <div className="px-6 pb-10">
-          <p className="text-xs text-ink/40 font-body">
+          <p className="text-sm text-ink/40 font-body">
             All consultations are strictly confidential.
           </p>
         </div>
