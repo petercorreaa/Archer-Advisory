@@ -106,6 +106,15 @@ export function Footer() {
         <div className="mt-10 pt-8 border-t border-ink/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <p className="text-sm text-ink/45">
             © {new Date().getFullYear()} Archer Advisory. All rights reserved.
+            {" "}Powered by{" "}
+            <a
+              href="https://malvec.studio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="js-tap-link font-semibold text-ink/60 hover:text-brand-orange transition-colors duration-200"
+            >
+              MALVEC
+            </a>
           </p>
           <p className="text-sm text-ink/60">
             All consultations are strictly confidential.{" "}
