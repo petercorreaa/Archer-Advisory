@@ -18,11 +18,8 @@ const MIN_CALENDLY_HEIGHT = 1000;
 
 // ── Contact detail cards ──────────────────────────────────────────────────
 
-const EMAILS = [
-  "mathias.dos@archeradvisory.ca",
-  "kanwar.cheema@archeradvisory.ca",
-  "jessica.graham@archeradvisory.ca",
-];
+// Main firm inbox — the address the contact form and every "Email" link use.
+const MAIN_EMAIL = "welcome@archeradvisory.ca";
 
 const MAIL_ICON = (
   <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -31,14 +28,13 @@ const MAIL_ICON = (
   </svg>
 );
 
-// Row 1 — one box per email address. Row 2 — phone, office, response time.
 const DETAILS = [
-  ...EMAILS.map((email) => ({
+  {
     label: "Email",
-    value: email,
-    href: `mailto:${email}`,
+    value: MAIN_EMAIL,
+    href: `mailto:${MAIN_EMAIL}`,
     icon: MAIL_ICON,
-  })),
+  },
   {
     label: "Phone",
     value: "(289) 536-4669",
@@ -132,7 +128,7 @@ export function ContactPage() {
     const body = encodeURIComponent(
       `Name: ${form.name}\nEmail: ${form.email}\nFirm: ${form.firm || "-"}\n\nMessage:\n${form.message}`
     );
-    window.location.href = `mailto:${EMAILS.join(",")}?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${MAIN_EMAIL}?subject=${subject}&body=${body}`;
     setSubmitted(true);
     setForm(EMPTY_FORM);
   }
@@ -321,7 +317,7 @@ export function ContactPage() {
       <section className="bg-white py-16 lg:py-20 border-b border-ink/6">
         <Container>
           <div
-            className="js-details-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+            className="js-details-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
           >
             {DETAILS.map((d) => (
               <div

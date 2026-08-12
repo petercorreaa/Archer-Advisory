@@ -85,7 +85,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
         id: "ar-3",
         question: "Do you handle legal billing as well as accounting?",
         answer:
-          "Yes. Legal billing and financial accounting are inseparable for most firms, and Archer treats them as a single service. We manage the full billing lifecycle: timekeeper rate setting and approval, pre-bill review workflows, LEDES e-billing submission for insurance-defense and corporate clients, collections follow-up on aged receivables, and matter profitability reporting. We also track write-downs and write-offs at the timekeeper and matter level, so your managing partners can see, accurately, where the firm's revenue is being given away. Most accounting firms hand billing back to the legal team; we own it.",
+          "Yes. Legal billing and financial accounting are inseparable for most firms, and Archer treats them as a single service. We manage the full billing lifecycle: timekeeper rate setting and approval, pre-bill review workflows, client billing through Clio or other legal billing software, collections follow-up on aged receivables, and matter profitability reporting. We also track write-downs and write-offs at the timekeeper and matter level, so your managing partners can see, accurately, where the firm's revenue is being given away. Most accounting firms hand billing back to the legal team; we own it.",
       },
     ],
   },

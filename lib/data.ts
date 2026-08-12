@@ -9,11 +9,10 @@ export const PARTNERS = [
 ];
 
 /** Shared stat figures used on Home and About. Update here to propagate everywhere. */
-// TODO: awaiting real figures from client — end/suffix below are unused
-// placeholders while `placeholder: true`; the UI renders "[NUMBER]" instead
-// of animating a count-up until real numbers are supplied.
+// `placeholder: true` renders "[NUMBER]" instead of animating a count-up.
+// TODO: awaiting real figures from client for the two placeholder stats below.
 export const STATS = [
-  { end: 0, suffix: "", label: "Firms Served", placeholder: true },
+  { end: 100, suffix: "+", label: "Law Firms Served", placeholder: false },
   { end: 0, suffix: "", label: "Spot Audits Completed", placeholder: true },
   { end: 0, suffix: "", label: "Average Reduction in Accounting Time", placeholder: true },
 ] as const;

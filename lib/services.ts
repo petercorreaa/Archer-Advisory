@@ -33,17 +33,13 @@ export const SERVICES: Service[] = [
     slug: "legal-billing-matter-management",
     n: "02",
     title: "Legal Billing & Matter Management",
-    // TODO: confirm e-billing terminology with client — may replace with
-    // "ticketing, cost capture, invoicing, and collections workflow"
-    // TODO: confirm LEDES terminology with client — client believes this may
-    // refer to legal aid billing rather than the LEDES e-billing standard
     teaser:
-      "Timekeeping oversight, billing rate strategy, LEDES e-billing, and collections workflow integrated seamlessly across your practice management stack.",
+      "Timekeeping oversight, billing rate strategy, client invoicing, and collections workflow integrated seamlessly across your practice management stack.",
     description:
-      "End-to-end billing oversight from timekeeper rate setting to LEDES e-billing submission and collections follow-up. We integrate with your DMS and practice management platform to eliminate billing friction and capture revenue that would otherwise be written off.",
+      "End-to-end billing oversight from timekeeper rate setting to client invoicing and collections follow-up. Archer Advisory assists with client billing through Clio or other legal billing software, integrating with your practice management platform to eliminate billing friction and capture revenue that would otherwise be written off.",
     outcomes: [
       "Timekeeper rate analysis and market benchmarking",
-      "LEDES e-billing setup and client portal management",
+      "Client billing setup and portal management in Clio or your existing platform",
       "Pre-bill review workflows and write-off tracking",
       "Collections ageing reports and follow-up protocols",
       "Matter profitability analysis per engagement",
@@ -80,7 +76,7 @@ export const SERVICES: Service[] = [
     outcomes: [
       "Practice management ↔ accounting integration (Clio, MyCase, Cosmolex)",
       "Automated trust account reconciliation workflows",
-      "E-billing submission automation for LEDES clients",
+      "Automated invoice generation and client billing delivery",
       "Document generation and engagement letter automation",
       "Compliance alert and exception reporting systems",
       "Staff onboarding support and system training documentation",
