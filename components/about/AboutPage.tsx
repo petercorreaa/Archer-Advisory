@@ -370,14 +370,13 @@ export function AboutPage() {
       ══════════════════════════════════════════════════════════════════ */}
       <section className="js-reveal py-28 lg:py-36 bg-ink">
         <Container>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-12 lg:gap-8">
-            {/* TODO: awaiting real figures from client — "[NUMBER]" stats below */}
+          <div className="flex justify-center">
             {STATS.map(({ end, suffix, label, placeholder }) => (
-              <div key={label} className="text-center lg:text-left">
+              <div key={label} className="text-center">
                 <p
                   className="js-stat-value font-heading font-bold text-white"
                   style={{
-                    fontSize: "clamp(2rem, 5.5vw, 4.25rem)",
+                    fontSize: "clamp(2.5rem, 7vw, 5.5rem)",
                     lineHeight: 1,
                     letterSpacing: "-0.02em",
                   }}
