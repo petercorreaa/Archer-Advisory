@@ -13,7 +13,7 @@ const VALUES = [
   {
     n: "01",
     name: "Excellence",
-    body: "We do not accept close enough. Every reconciliation, every report, every advisory engagement is held to a standard we would not hesitate to defend before a regulator, an LSO examiner, or a managing partner.",
+    body: "We do not accept close enough. Every reconciliation, every report, every advisory engagement is held to a standard we would not hesitate to defend before a regulator, a Law Society examiner, or a managing partner.",
   },
   {
     n: "02",
@@ -27,30 +27,39 @@ const VALUES = [
   },
 ];
 
-// TODO: awaiting team bios from client — role/bio below are placeholders
+// Headshots not yet supplied — cards fall back to the initials treatment below.
 const TEAM = [
   {
     initials: "MD",
     name: "Mathias Dos",
     email: "mathias.dos@archeradvisory.ca",
-    role: "[Title]",
-    bio: "[Bio pending]",
+    role: "Founder & Partner",
+    // TODO: awaiting Mathias's bio from client
+    bio: ["[Bio pending]"],
     accent: "from-[#0a0a18] to-[#1a1a38]",
   },
   {
     initials: "KC",
     name: "Kanwar Cheema",
     email: "kanwar.cheema@archeradvisory.ca",
-    role: "[Title]",
-    bio: "[Bio pending]",
+    role: "Accounting Manager",
+    bio: [
+      "After studying Accounting at St. Lawrence College, Kanwar gained experience across a variety of industries before discovering his passion for trust accounting and compliance within the legal profession. Over the years, he has developed extensive expertise in helping lawyers and law firms maintain compliance with the requirements of Law Societies and Bar Associations across North America.",
+      "In addition to his compliance expertise, Kanwar specialises in sales tax matters and accounting process optimisation. He works closely with legal professionals to review and improve accounting workflows, helping firms implement practical and efficient processes that support both compliance and operational effectiveness.",
+      "Outside of work, Kanwar enjoys drawing, running, exploring new restaurants and cuisines, travelling, and continuing his quest to find the best vanilla cake in the city.",
+    ],
     accent: "from-[#0f0a1e] to-[#1e1028]",
   },
   {
     initials: "JG",
     name: "Jessica Graham",
     email: "jessica.graham@archeradvisory.ca",
-    role: "[Title]",
-    bio: "[Bio pending]",
+    role: "Client Success Specialist",
+    bio: [
+      "Jessica joined Archer Advisory in 2024 and is often one of the first people clients connect with when joining our firm. She is dedicated to creating a smooth and stress-free onboarding experience while building meaningful client relationships. In addition to client communications, Jessica helps manage internal systems, coordinates file organisation, and supports technology initiatives that keep the team operating efficiently.",
+      "Before joining Archer Advisory, Jessica managed the day-to-day operations of a construction company specialising in insurance restoration projects. Working closely with homeowners and insurance providers gave her valuable experience in customer service, communication, and project management.",
+      "Outside of work, Jessica enjoys spending time outdoors, whether camping, hiking with her dogs, or simply enjoying nature. She also enjoys experimenting with new recipes and relaxing with a good book.",
+    ],
     accent: "from-[#0a1018] to-[#102030]",
   },
 ];
@@ -300,7 +309,7 @@ export function AboutPage() {
             <div className="js-reveal space-y-6">
               <p className="text-base text-ink/70 leading-relaxed">
                 Founded in 2023 by an experienced team of legal accountants, Archer Advisory offers
-                specialized services to law firms across North America to fill a growing gap in the
+                specialized services to law firms across Canada to fill a growing gap in the
                 legal accounting space. Far too often, law firms encounter accounting or bookkeeping
                 firms that simply don't understand the intricacies of trust accounting and law society
                 compliance or don't have the capacity to support such compliance. This often results
@@ -407,12 +416,12 @@ export function AboutPage() {
               </h2>
             </div>
             <p className="text-base text-ink/45 max-w-xs leading-relaxed">
-              Senior practitioners, every one. At Archer, client relationships are managed by
+              A small, senior team by design. At Archer, client relationships are managed by
               the advisors who signed the engagement, not delegated to juniors.
             </p>
           </div>
 
-          <div className="js-team-grid grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div className="js-team-grid grid grid-cols-1 sm:grid-cols-3 gap-6 items-start">
             {TEAM.map((member) => (
               <div key={member.name} className="js-team-card group">
                 {/* Photo placeholder */}
@@ -465,7 +474,11 @@ export function AboutPage() {
                 >
                   {member.email}
                 </a>
-                <p className="text-base text-ink/55 leading-relaxed">{member.bio}</p>
+                <div className="text-base text-ink/55 leading-relaxed space-y-3">
+                  {member.bio.map((para) => (
+                    <p key={para}>{para}</p>
+                  ))}
+                </div>
               </div>
             ))}
           </div>

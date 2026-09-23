@@ -12,7 +12,7 @@ import { SERVICES } from "@/lib/services";
 const COMPLIANCE_PILLARS = [
   {
     title: "Conflict Checks & AML Compliance",
-    body: "Archer builds your firm's conflict check frameworks - automated intake screening, adverse-party database configuration, and clear escalation and waiver protocols - alongside a tailored AML compliance program covering client risk classification, enhanced due diligence, and suspicious activity monitoring with SAR filing support. Both are maintained with periodic reviews and ongoing staff training, so your compliance posture keeps pace with your practice.",
+    body: "Archer builds your firm's conflict check frameworks - automated intake screening, adverse-party database configuration, and clear escalation and waiver protocols - alongside a tailored AML compliance program covering client identification and verification, source-of-funds inquiry, cash receipt controls, and ongoing relationship monitoring under your Law Society's rules. Both are maintained with periodic reviews and ongoing staff training, so your compliance posture keeps pace with your practice.",
     detail: [],
   },
   {
@@ -27,12 +27,11 @@ const COMPLIANCE_PILLARS = [
   },
   {
     title: "Regulatory Filings & Reporting",
-    body: "Law firms face a growing body of mandatory financial disclosure and reporting obligations, from Law Society annual financial reports to FATCA and FBAR requirements on foreign accounts. Archer prepares and files these on your behalf, ensuring accuracy and meeting all deadlines. We monitor regulatory changes across Canadian Law Societies and proactively flag anything that affects your practice.",
+    body: "Law firms face a growing body of mandatory financial disclosure and reporting obligations, from Law Society annual trust reports and filings to CRA returns and foreign asset disclosure. Archer prepares and files these on your behalf, ensuring accuracy and meeting all deadlines. We monitor regulatory changes across Canadian Law Societies and proactively flag anything that affects your practice.",
     detail: [
-      "Law Society annual financial reporting",
-      // NOTE: FBAR is a US-specific service handled under a separate US
-      // entity; confirm with client whether to keep, remove, or footnote this
-      "FATCA/FBAR disclosure for foreign account holders",
+      "Law Society annual trust report and financial filings",
+      // TODO: confirm scope of CRA/foreign-asset filings offered to Canadian firms
+      "CRA returns and foreign asset disclosure (T1135)",
       "Trust account shortage or overage notification procedures",
       "Regulatory correspondence and audit support",
     ],

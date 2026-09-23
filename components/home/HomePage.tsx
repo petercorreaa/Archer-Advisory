@@ -43,29 +43,24 @@ const DIFF_PILLARS = [
   ],
   [
     "Financial Regulatory Filings",
-    "State bar financial reporting, FATCA/FBAR obligations, and mandatory disclosure compliance.",
+    "Law Society annual financial reporting, trust shortage notifications, and mandatory disclosure compliance.",
   ],
 ];
 
-// TODO: awaiting 3+ client testimonials — replace placeholder slots below
 const TESTIMONIALS = [
   {
-    quote: "[Client testimonial pending]",
-    name: "[Client Name]",
-    title: "[Title]",
-    firm: "[Firm Name]",
+    quote: [
+      "I've had the opportunity to work with the Archer Advisory team for the past few years, and it has been a very positive experience. They are knowledgeable, responsive, and genuinely focused on helping law firms stay compliant with Law Society requirements.",
+      "During that time, our firm has gone through two Law Society audits, including trust-related reviews, both of which were successful. Archer has been particularly helpful with the day-to-day management of our trust accounting, reconciliations, and ensuring funds are properly recorded and transferred.",
+      "They are also excellent at identifying potential issues early, communicating clearly, and being available when questions arise. Having their support gives me confidence that the financial and compliance side of the practice is being managed carefully and professionally. I would gladly recommend the Archer Advisory team to other law firms.",
+    ],
+    firm: "Cedric Marin Immigration Law PC",
   },
   {
-    quote: "[Client testimonial pending]",
-    name: "[Client Name]",
-    title: "[Title]",
-    firm: "[Firm Name]",
-  },
-  {
-    quote: "[Client testimonial pending]",
-    name: "[Client Name]",
-    title: "[Title]",
-    firm: "[Firm Name]",
+    quote: [
+      "Archer Advisory has been an incredible resource for both my business and personal accounting needs. They are thorough, responsive, cost-effective, and especially knowledgeable when it comes to Clio and legal accounting. As a small business owner, I truly value having a team I can trust with my finances.",
+    ],
+    firm: "Conron Law PC",
   },
 ];
 
@@ -573,14 +568,14 @@ export function HomePage() {
           <p className="text-center font-heading text-[10px] font-semibold uppercase tracking-[0.22em] text-ink/30 mb-5">
             Trusted integrations
           </p>
-          {/* TODO: confirm exact Clio partner tier with client */}
+          {/* Tier upgrade to Gold expected; bump this label once confirmed. */}
           <div className="flex justify-center mb-10">
             <span
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
                          border border-brand-orange/25 bg-brand-orange/5
                          font-heading text-xs font-semibold text-brand-orange"
             >
-              Clio Partner
+              Clio Silver Partner
             </span>
           </div>
         </Container>
@@ -623,10 +618,10 @@ export function HomePage() {
             </h2>
           </div>
 
-          <div className="js-testimonials-grid grid grid-cols-1 md:grid-cols-3 gap-5">
-            {TESTIMONIALS.map((t, i) => (
+          <div className="js-testimonials-grid grid grid-cols-1 md:grid-cols-2 gap-5 items-start max-w-5xl mx-auto">
+            {TESTIMONIALS.map((t) => (
               <figure
-                key={i}
+                key={t.firm}
                 className="js-testimonial-card bg-white rounded-xl p-9 flex flex-col border border-ink/[0.08]"
                 style={{ boxShadow: "0 4px 24px rgba(26,26,26,0.07)" }}
               >
@@ -646,15 +641,14 @@ export function HomePage() {
                   />
                 </svg>
 
-                <blockquote className="text-base text-ink/72 leading-relaxed flex-1 mb-8">
-                  &ldquo;{t.quote}&rdquo;
+                <blockquote className="text-base text-ink/72 leading-relaxed mb-8 space-y-4">
+                  {t.quote.map((para) => (
+                    <p key={para}>{para}</p>
+                  ))}
                 </blockquote>
 
-                <figcaption className="border-t border-ink/[0.07] pt-5">
-                  <p className="font-heading font-semibold text-sm text-ink">{t.name}</p>
-                  <p className="text-sm text-ink/40 mt-0.5">
-                    {t.title}, {t.firm}
-                  </p>
+                <figcaption className="border-t border-ink/[0.07] pt-5 mt-auto">
+                  <p className="font-heading font-semibold text-sm text-ink">{t.firm}</p>
                 </figcaption>
               </figure>
             ))}

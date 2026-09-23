@@ -21,7 +21,7 @@ export const SERVICES: Service[] = [
       "Comprehensive monthly and quarterly reconciliation services keeping your client trust accounts perpetually audit-ready. We work within your practice management system to reconcile matter-level balances to the day.",
     outcomes: [
       "Monthly three-way reconciliations (bank × ledger × matter balances)",
-      "Law Society compliance across all trust and escrow accounts",
+      "Law Society compliance across all general and separate trust accounts",
       "Matter-level trust transaction reporting",
       "Audit-ready workpapers prepared quarterly",
       "Audit preparation and support",
