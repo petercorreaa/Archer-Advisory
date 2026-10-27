@@ -34,8 +34,12 @@ const TEAM = [
     name: "Mathias Dos",
     email: "mathias.dos@archeradvisory.ca",
     role: "Founder & Partner",
-    // TODO: awaiting Mathias's bio from client
-    bio: ["[Bio pending]"],
+    bio: [
+      "Mathias specializes in trust accounting, legal bookkeeping, and regulatory compliance for lawyers and law firms across Canada. Working with sole practitioners, boutique firms, and multi-lawyer practices, he has extensive experience supporting firms with trust accounting requirements, Law Society compliance obligations, trust reconciliations, audit preparation, and financial reporting under the rules established by various provincial Law Societies.",
+      "His expertise extends across multiple Canadian jurisdictions, helping legal professionals navigate the unique trust accounting and record-keeping requirements imposed by provincial regulators while maintaining efficient and compliant accounting systems. Mathias works closely with firms to strengthen internal controls, improve financial processes, and ensure they always remain audit ready.",
+      "He is one of the few accountants to have successfully represented law firms during Law Society spot audits, compliance reviews, and full-scope trust examinations in Canada, across various Canadian Law Societies. His practical understanding of both legal accounting operations and regulatory expectations enables him to provide valuable guidance to firms seeking to reduce compliance risk and safeguard client trust funds.",
+      "In his spare time, you can find him travelling the world, experimenting with new recipes, or spending time with his dog, Cuddles, who proudly serves as the firm's official Head of Security.",
+    ],
     accent: "from-[#0a0a18] to-[#1a1a38]",
   },
   {
@@ -311,9 +315,9 @@ export function AboutPage() {
                 Founded in 2023 by an experienced team of legal accountants, Archer Advisory offers
                 specialized services to law firms across Canada to fill a growing gap in the
                 legal accounting space. Far too often, law firms encounter accounting or bookkeeping
-                firms that simply don't understand the intricacies of trust accounting and law society
+                firms that simply don't understand the intricacies of trust accounting and Law Society
                 compliance or don't have the capacity to support such compliance. This often results
-                in a law firm being non-compliant and falling into bad graces with their law society.
+                in a law firm being non-compliant and falling into bad graces with their Law Society.
               </p>
             </div>
           </div>

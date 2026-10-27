@@ -19,7 +19,7 @@ If you hold client funds in trust - and if you handle any advance fee deposits o
 
 The single most expensive integration problem we encounter is firms that use one system for billing and a separate system for trust accounting with no native sync between them. Every trust disbursement must be manually entered in both places. Every fee transfer requires a manual journal entry. Reconciliation takes days instead of hours. Errors accumulate.
 
-The platforms that handle this well natively - Cosmolex, Clio Payments, MyCase's built-in trust module - maintain the trust ledger within the same system as the billing and time entry records. When a cost is disbursed from trust, it appears in both the trust ledger and the matter billing file simultaneously. This is not a luxury feature; it is a compliance requirement dressed as a convenience.
+The platforms that handle this well natively - Cosmolex, Clio, LEAP, PC Law, Soluno - maintain the trust ledger within the same system as the billing and time entry records. When a cost is disbursed from trust, it appears in both the trust ledger and the matter billing file simultaneously. This is not a luxury feature; it is a compliance requirement dressed as a convenience.
 
 If you are evaluating a platform that does not natively support three-way reconciliation, the cost of your external trust accounting process should be explicitly included in your total cost of ownership analysis.
 
@@ -50,7 +50,7 @@ The difference between a 0.1h and a 0.25h minimum increment sounds trivial. For 
 
 Your billing platform and your accounting system need to speak to each other. The question is how: native integration, API-level integration via a middleware like Zapier or Make, or manual export/import.
 
-**Native integration** (Clio + QuickBooks Online, Cosmolex's built-in accounting, MyCase + QuickBooks) is the most reliable. Trust receipts, operating income, and costs flow automatically, and the chart of accounts mapping is handled once during setup.
+**Native integration** (Clio + QuickBooks Online, Cosmolex's built-in accounting) is the most reliable. Trust receipts, operating income, and costs flow automatically, and the chart of accounts mapping is handled once during setup.
 
 **API integration** works well when maintained but introduces a dependency on the middleware provider staying current with both platforms' API changes. We have seen integrations break silently after a platform update - billing records stopped syncing to accounting for weeks before anyone noticed.
 

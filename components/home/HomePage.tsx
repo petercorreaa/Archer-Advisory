@@ -31,7 +31,7 @@ const WHY_POINTS = [
 const DIFF_PILLARS = [
   [
     "Law Society & Trust Account Ethics",
-    "Three-way reconciliation, fiduciary rule compliance, and Law Society audit preparation.",
+    "Monthly three-way reconciliations, fiduciary rule compliance, and preparation for spot audits, compliance reviews, and trust examinations.",
   ],
   [
     "AML & Know-Your-Client",
@@ -43,7 +43,7 @@ const DIFF_PILLARS = [
   ],
   [
     "Financial Regulatory Filings",
-    "Law Society annual financial reporting, trust shortage notifications, and mandatory disclosure compliance.",
+    "Law Society trust report filings, trust shortage notifications, and mandatory disclosure compliance.",
   ],
 ];
 
@@ -415,9 +415,9 @@ export function HomePage() {
                   Compliance beyond accounting.
                 </h2>
                 <p className="js-diff-line text-base text-white/68 leading-relaxed mb-5">
-                  Archer leads your Law Society regulatory response, from audit defense to
-                  catching trust account shortages early enough to meet the 48-hour reporting
-                  requirement, before they become a bigger problem.
+                  Archer leads your Law Society regulatory response, from audit defence to
+                  catching trust account shortages early enough to satisfy the prompt reporting
+                  obligations imposed by your Law Society, before they become a bigger problem.
                 </p>
                 <p className="js-diff-line text-base text-white/68 leading-relaxed mb-10">
                   We also advise on conflict checks, AML compliance, and the financial and

@@ -20,12 +20,12 @@ export const SERVICES: Service[] = [
     description:
       "Comprehensive monthly and quarterly reconciliation services keeping your client trust accounts perpetually audit-ready. We work within your practice management system to reconcile matter-level balances to the day.",
     outcomes: [
-      "Monthly three-way reconciliations (bank × ledger × matter balances)",
+      "Monthly three-way reconciliations (trust bank balance × trust records × client ledgers)",
+      "Client trust ledger maintenance, receipt and disbursement journals",
       "Law Society compliance across all general and separate trust accounts",
-      "Matter-level trust transaction reporting",
+      "Spot audit, compliance review, and trust examination preparation",
       "Audit-ready workpapers prepared quarterly",
-      "Audit preparation and support",
-      "Client disbursement tracking and historical reporting",
+      "Record retention procedures and client disbursement tracking",
     ],
     imgUrl: "https://images.unsplash.com/photo-1707157284454-553ef0a4ed0d?auto=format&fit=crop&w=1200&q=80",
   },
@@ -74,7 +74,7 @@ export const SERVICES: Service[] = [
     description:
       "Integration-led automation connecting your practice management, accounting, billing, and compliance systems. We design and implement the workflows that eliminate manual handoffs, reduce reconciliation errors, and free your staff for higher-value work.",
     outcomes: [
-      "Practice management ↔ accounting integration (Clio, MyCase, Cosmolex)",
+      "Practice management ↔ accounting integration (Clio, LEAP, PC Law, Cosmolex, Soluno)",
       "Automated trust account reconciliation workflows",
       "Automated invoice generation and client billing delivery",
       "Document generation and engagement letter automation",

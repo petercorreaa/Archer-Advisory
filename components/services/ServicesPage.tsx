@@ -17,19 +17,19 @@ const COMPLIANCE_PILLARS = [
   },
   {
     title: "Trust Account Ethics & Law Society Compliance",
-    body: "Beyond the numbers, we advise on the ethical duties that govern your trust accounts, from the permissible uses of client funds to the precise record-keeping obligations imposed by your Law Society. We represent firms during Law Society financial audits and prepare the supporting workpapers.",
+    body: "Beyond the numbers, we advise on the ethical duties that govern your trust accounts, from the permissible uses of client funds to the precise record-keeping obligations imposed by your Law Society. We represent firms during Law Society spot audits, compliance reviews, and full-scope trust examinations, and prepare the supporting workpapers.",
     detail: [
       "Ethics-of-trust-accounts advisory and training",
-      "Audit preparation and workpaper assembly",
-      "Safekeeping rule compliance review",
+      "Spot audit, compliance review, and trust examination preparation",
+      "Internal control assessments and workpaper assembly",
       "Client funds usage and disbursement advisory",
     ],
   },
   {
     title: "Regulatory Filings & Reporting",
-    body: "Law firms face a growing body of mandatory financial disclosure and reporting obligations, from Law Society annual trust reports and filings to CRA returns and foreign asset disclosure. Archer prepares and files these on your behalf, ensuring accuracy and meeting all deadlines. We monitor regulatory changes across Canadian Law Societies and proactively flag anything that affects your practice.",
+    body: "Law firms face a growing body of mandatory financial disclosure and reporting obligations, from Law Society trust report filings to CRA returns and foreign asset disclosure. Archer prepares and files these on your behalf, ensuring accuracy and meeting all deadlines. We monitor regulatory changes across Canadian Law Societies and proactively flag anything that affects your practice.",
     detail: [
-      "Law Society annual trust report and financial filings",
+      "Law Society trust report filings and annual financial reporting",
       // TODO: confirm scope of CRA/foreign-asset filings offered to Canadian firms
       "CRA returns and foreign asset disclosure (T1135)",
       "Trust account shortage or overage notification procedures",
@@ -68,7 +68,7 @@ const PROCESS_STEPS = [
     headline: "Inside your systems, not alongside them.",
     body: "Our advisors work directly within your existing systems - your practice management platform, your accounting software, your document management system. We do not ask you to adopt new tools to suit our workflow. We adapt to yours, then improve it from within.",
     points: [
-      "Direct integration with Clio, MyCase, Cosmolex, QuickBooks, Xero",
+      "Direct integration with Clio, LEAP, PC Law, Cosmolex, Soluno, QuickBooks, Xero",
       "Live reconciliation walkthroughs with your finance team",
       "Process documentation and standard operating procedures",
       "Phased implementation with quality checkpoints at each stage",
@@ -498,7 +498,7 @@ export function ServicesPage() {
             <div className="px-10 lg:px-16 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-t border-white/10">
               <p className="text-base text-white/55 max-w-lg leading-relaxed">
                 All compliance advisory services are delivered by senior practitioners with direct
-                law-society regulatory experience, not junior staff working from a checklist.
+                Law Society regulatory experience, not junior staff working from a checklist.
               </p>
               <Button href="/contact" variant="ghost" className="shrink-0">
                 Schedule a compliance review
