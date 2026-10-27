@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
 import { SERVICES } from "@/lib/services";
-
-const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://archeradvisory.com";
+import { SITE_REVISED, SITE_URL as BASE } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
@@ -10,37 +9,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: BASE,
-      lastModified: new Date(),
+      lastModified: SITE_REVISED,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
       url: `${BASE}/about`,
-      lastModified: new Date(),
+      lastModified: SITE_REVISED,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${BASE}/services`,
-      lastModified: new Date(),
+      lastModified: SITE_REVISED,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${BASE}/faq`,
-      lastModified: new Date(),
+      lastModified: SITE_REVISED,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${BASE}/blog`,
-      lastModified: new Date(),
+      lastModified: SITE_REVISED,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${BASE}/contact`,
-      lastModified: new Date(),
+      lastModified: SITE_REVISED,
       changeFrequency: "yearly",
       priority: 0.7,
     },
@@ -55,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const serviceRoutes: MetadataRoute.Sitemap = SERVICES.map((service) => ({
     url: `${BASE}/services/${service.slug}`,
-    lastModified: new Date(),
+    lastModified: SITE_REVISED,
     changeFrequency: "monthly",
     priority: 0.7,
   }));

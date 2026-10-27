@@ -4,6 +4,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllPosts, getPostBySlug, getRelatedPosts } from "@/lib/blog";
 import { PostPageClient } from "@/components/blog/PostPageClient";
 import { mdxComponents } from "@/components/blog/mdxComponents";
+import { articleSchema, breadcrumbSchema, jsonLd } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.date,
       authors: [post.author],
     },
+    alternates: { canonical: `/blog/${slug}` },
   };
 }
 
@@ -42,8 +44,20 @@ export default async function Page({ params }: Props) {
   const { content, ...postMeta } = post;
 
   return (
-    <PostPageClient post={postMeta} related={related}>
-      <MDXRemote source={content} components={mdxComponents} />
-    </PostPageClient>
+    <>
+      <script {...jsonLd(articleSchema(postMeta))} />
+      <script
+        {...jsonLd(
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Insights", path: "/blog" },
+            { name: post.title, path: `/blog/${slug}` },
+          ])
+        )}
+      />
+      <PostPageClient post={postMeta} related={related}>
+        <MDXRemote source={content} components={mdxComponents} />
+      </PostPageClient>
+    </>
   );
 }

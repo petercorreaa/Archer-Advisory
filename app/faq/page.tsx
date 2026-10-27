@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { FAQPage } from "@/components/faq/FAQPage";
+import { breadcrumbSchema, faqPageSchema, jsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -11,8 +12,22 @@ export const metadata: Metadata = {
       "Common questions about trust accounting, three-way reconciliations, Law Society audits, and AML compliance, answered honestly.",
     url: "/faq",
   },
+  alternates: { canonical: "/faq" },
 };
 
 export default function Page() {
-  return <FAQPage />;
+  return (
+    <>
+      <script {...jsonLd(faqPageSchema())} />
+      <script
+        {...jsonLd(
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "FAQ", path: "/faq" },
+          ])
+        )}
+      />
+      <FAQPage />
+    </>
+  );
 }

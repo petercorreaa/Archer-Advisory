@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactPage } from "@/components/contact/ContactPage";
+import { breadcrumbSchema, jsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -11,8 +12,21 @@ export const metadata: Metadata = {
       "Book a confidential consultation or send a message. No obligation, no sales process.",
     url: "/contact",
   },
+  alternates: { canonical: "/contact" },
 };
 
 export default function Page() {
-  return <ContactPage />;
+  return (
+    <>
+      <script
+        {...jsonLd(
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Contact", path: "/contact" },
+          ])
+        )}
+      />
+      <ContactPage />
+    </>
+  );
 }

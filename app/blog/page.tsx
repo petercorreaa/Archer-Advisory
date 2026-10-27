@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/blog";
 import { BlogPage } from "@/components/blog/BlogPage";
+import { breadcrumbSchema, jsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Insights",
@@ -12,9 +13,22 @@ export const metadata: Metadata = {
       "Practical guidance on trust accounting, AML compliance, and law firm financial management.",
     url: "/blog",
   },
+  alternates: { canonical: "/blog" },
 };
 
 export default function Page() {
   const posts = getAllPosts();
-  return <BlogPage posts={posts} />;
+  return (
+    <>
+      <script
+        {...jsonLd(
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Insights", path: "/blog" },
+          ])
+        )}
+      />
+      <BlogPage posts={posts} />
+    </>
+  );
 }

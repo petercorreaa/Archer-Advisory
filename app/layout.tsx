@@ -6,6 +6,13 @@ import { Preloader } from "@/components/Preloader";
 import { Header } from "@/components/Header";
 import { CTABanner } from "@/components/CTABanner";
 import { Footer } from "@/components/Footer";
+import {
+  SITE_NAME,
+  SITE_URL,
+  jsonLd,
+  organizationSchema,
+  webSiteSchema,
+} from "@/lib/seo";
 
 const libreFranklin = Libre_Franklin({
   variable: "--font-heading",
@@ -21,8 +28,6 @@ const nunito = Nunito({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://archeradvisory.com";
-const SITE_NAME = "Archer Advisory";
 const DEFAULT_DESCRIPTION =
   "Trust accounting, AML compliance, legal billing, and financial management advisory, built exclusively for law firms.";
 
@@ -36,7 +41,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    locale: "en_US",
+    locale: "en_CA",
     title: `${SITE_NAME} - Legal Accounting & Compliance for Law Firms`,
     description: DEFAULT_DESCRIPTION,
     url: SITE_URL,
@@ -71,10 +76,13 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-CA"
       className={`${libreFranklin.variable} ${nunito.variable} h-full`}
     >
       <body className="min-h-full flex flex-col font-body">
+        {/* Sitewide structured data — the entities every page refers back to. */}
+        <script {...jsonLd(organizationSchema())} />
+        <script {...jsonLd(webSiteSchema())} />
         <Preloader />
         <SmoothScrollProvider>
           <Header />

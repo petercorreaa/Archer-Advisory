@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/Container";
 import { PARTNERS } from "@/lib/data";
+import { SERVICES } from "@/lib/services";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -9,15 +10,6 @@ const NAV_LINKS = [
   { href: "/faq", label: "FAQ" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
-];
-
-const SERVICES = [
-  "Tax Planning & Strategy",
-  "Business Structuring",
-  "Financial Advisory",
-  "Regulatory Compliance",
-  "Estate & Succession Planning",
-  "Bookkeeping & Accounting",
 ];
 
 export function Footer() {
@@ -35,8 +27,9 @@ export function Footer() {
               className="h-9 w-auto"
             />
             <p className="mt-4 text-base text-ink/65 max-w-xs leading-relaxed">
-              A boutique strategic advisory firm helping leadership teams navigate complex
-              decisions with clarity and confidence. Fiduciary standards. Measurable outcomes.
+              Legal accounting and compliance built exclusively for Canadian law firms. Trust
+              accounting, Law Society compliance, and legal billing, handled by specialists who
+              work with nothing else.
             </p>
             <div className="mt-6 flex items-center gap-3">
               <SocialLink href="https://www.linkedin.com/company/archer-advisory-corp/" label="LinkedIn">
@@ -71,12 +64,12 @@ export function Footer() {
             </p>
             <ul className="space-y-3">
               {SERVICES.map((service) => (
-                <li key={service}>
+                <li key={service.slug}>
                   <Link
-                    href="/services"
+                    href={`/services/${service.slug}`}
                     className="js-tap-link text-base text-ink/65 hover:text-ink transition-colors duration-200"
                   >
-                    {service}
+                    {service.title}
                   </Link>
                 </li>
               ))}
