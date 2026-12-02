@@ -31,7 +31,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
         id: "gs-3",
         question: "How quickly can you integrate with our existing practice management system?",
         answer:
-          "For firms using Clio, LEAP, PC Law, Cosmolex, or Soluno, we can typically establish a read/write integration within five business days. QuickBooks Online, Xero, and Sage Intacct integrations are usually live within the same timeframe. More complex environments, particularly those with custom matter management databases or legacy on-premise systems, are scoped individually during the assessment. We do not require you to change your software stack to work with us; we adapt to your environment.",
+          "For firms using Clio, LEAP, PC Law, Cosmolex, or Soluno, we can typically establish a read/write integration within five business days. QuickBooks Online and Sage Intacct integrations are usually live within the same timeframe. More complex environments, particularly those with custom matter management databases or legacy on-premise systems, are scoped individually during the assessment. We do not require you to change your software stack to work with us; we adapt to your environment.",
       },
     ],
   },
@@ -139,7 +139,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
         id: "wu-1",
         question: "Do we need to change our existing software to work with Archer?",
         answer:
-          "No. We integrate with the platforms your firm already uses - Clio, LEAP, PC Law, Cosmolex, Soluno, QuickBooks Online, Xero, Sage Intacct, and NetSuite, among others. If your stack includes a platform we have not integrated with before, we assess it during discovery and will tell you honestly whether integration is feasible and at what cost. We will only recommend a new tool if it directly addresses a gap in your compliance or financial management posture, and we will never recommend software from which we receive a referral fee.",
+          "No. We integrate with the platforms your firm already uses - Clio, LEAP, PC Law, Cosmolex, Soluno, QuickBooks Online, Sage Intacct, and NetSuite, among others. If your stack includes a platform we have not integrated with before, we assess it during discovery and will tell you honestly whether integration is feasible and at what cost. We will only recommend a new tool if it directly addresses a gap in your compliance or financial management posture, and we will never recommend software from which we receive a referral fee.",
       },
       {
         id: "wu-2",

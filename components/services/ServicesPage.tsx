@@ -68,7 +68,7 @@ const PROCESS_STEPS = [
     headline: "Inside your systems, not alongside them.",
     body: "Our advisors work directly within your existing systems - your practice management platform, your accounting software, your document management system. We do not ask you to adopt new tools to suit our workflow. We adapt to yours, then improve it from within.",
     points: [
-      "Direct integration with Clio, LEAP, PC Law, Cosmolex, Soluno, QuickBooks, Xero",
+      "Direct integration with Clio, LEAP, PC Law, Cosmolex, Soluno, QuickBooks",
       "Live reconciliation walkthroughs with your finance team",
       "Process documentation and standard operating procedures",
       "Phased implementation with quality checkpoints at each stage",
